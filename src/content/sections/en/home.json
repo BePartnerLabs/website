@@ -84,9 +84,9 @@
     "title": "45+ <strong>years</strong>, embedded as <strong>partners</strong>.",
     "sub": "No account managers. No team layers. All three founders work with you directly, every sprint.",
     "items": [
-      { "name": "Jorge Saud", "role": "Co-Founder & CTO", "initials": "JS", "bio": "Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects delivered. Industrial engineering rigor: bottleneck thinking, process optimization, zero over-engineering.", "stat": "30+", "statLabel": "projects" },
-      { "name": "Edgar Yanez", "role": "Co-Founder & Design Director", "initials": "EY", "bio": "15+ years leading design at the highest level of Chilean corporate and financial services. Currently leads design at one of LATAM's largest retail and insurance conglomerates.", "stat": "15+", "statLabel": "years at scale" },
-      { "name": "Mauricio Naranjo", "role": "Co-Founder & COO", "initials": "MN", "bio": "15+ years delivering complex digital projects in fintech, telco and retail at national scale in Chile. Operational discipline, clean handoffs, commitments that are kept.", "stat": "Fintech", "statLabel": "Telco · Retail" }
+      { "role": "Technology", "roleFull": "Co-Founder & CTO", "initials": "TEC", "bio": "Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects delivered. Industrial engineering rigor: bottleneck thinking, process optimization, zero over-engineering.", "stat": "30+", "statLabel": "projects" },
+      { "role": "Design", "roleFull": "Co-Founder & Design Director", "initials": "DIS", "bio": "15+ years leading design at the highest level of Chilean corporate and financial services. Experience directing design teams at LATAM-scale retail and insurance conglomerates.", "stat": "15+", "statLabel": "years at scale" },
+      { "role": "Operations", "roleFull": "Co-Founder & COO", "initials": "OPS", "bio": "15+ years delivering complex digital projects in fintech, telco and retail at national scale in Chile. Operational discipline, clean handoffs, commitments that are kept.", "stat": "Fintech", "statLabel": "Telco · Retail" }
     ]
   },
   "faq": {
