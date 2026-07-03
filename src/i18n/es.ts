@@ -91,9 +91,9 @@ founders: {
     title: '45+ <strong>años</strong>, embebidos como <strong>partners</strong>.',
     sub: 'Sin account managers. Sin capas de equipos. Los tres fundadores trabajan contigo directamente, cada sprint.',
     items: [
-      { name: 'Jorge Saud', role: 'Co-Founder & Director de Tecnología', initials: 'JS', bio: 'Arquitecto de Soluciones, 13+ años. Ex-CTO liderando equipos de 25+. 30+ proyectos entregados. Rigor de ingeniería industrial: pensamiento de cuellos de botella, optimización de procesos, cero sobre-ingeniería.', stat: '30+', statLabel: 'proyectos' },
-      { name: 'Edgar Yanez', role: 'Co-Founder & Director de Diseño', initials: 'EY', bio: '15+ años liderando diseño al más alto nivel del corporativo y servicios financieros chilenos. Actualmente dirige diseño en uno de los conglomerados de retail y seguros más grandes de LATAM.', stat: '15+', statLabel: 'años a escala' },
-      { name: 'Mauricio Naranjo', role: 'Co-Founder & Director de Operaciones', initials: 'MN', bio: '15+ años entregando proyectos digitales complejos en fintech, telco y retail a escala nacional en Chile. Disciplina operativa, handoffs limpios, compromisos que se cumplen.', stat: 'Fintech', statLabel: 'Telco · Retail' },
+      { role: 'Tecnología', roleFull: 'Co-Founder & Director de Tecnología', initials: 'TEC', bio: 'Arquitecto de Soluciones, 13+ años. Ex-CTO liderando equipos de 25+. 30+ proyectos entregados. Rigor de ingeniería industrial: pensamiento de cuellos de botella, optimización de procesos, cero sobre-ingeniería.', stat: '30+', statLabel: 'proyectos' },
+      { role: 'Diseño', roleFull: 'Co-Founder & Director de Diseño', initials: 'DIS', bio: '15+ años liderando diseño al más alto nivel del corporativo y servicios financieros. Experiencia dirigiendo equipos de diseño en conglomerados de retail y seguros a escala global.', stat: '15+', statLabel: 'años a escala' },
+      { role: 'Operaciones', roleFull: 'Co-Founder & Director de Operaciones', initials: 'OPS', bio: '15+ años entregando proyectos digitales complejos en fintech, telco y retail a escala global. Disciplina operativa, handoffs limpios, compromisos que se cumplen.', stat: 'Fintech', statLabel: 'Telco · Retail' },
     ],
   },
   faq: {
