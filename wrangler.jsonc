@@ -2,5 +2,15 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "website",
   "compatibility_date": "2026-07-01",
-  "compatibility_flags": ["nodejs_compat"]
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bpl-website",
+      // Placeholder — replace with the real ID printed by
+      // `wrangler d1 create bpl-website` (see docs/d1-setup.md).
+      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "migrations_dir": "./migrations"
+    }
+  ]
 }

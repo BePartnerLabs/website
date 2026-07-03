@@ -14,17 +14,18 @@
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.1.1",
     "@be-partner-labs/ds": "^1.7.3",
     "astro": "^7.0.6",
-    "drizzle-orm": "^0.45.2",
-    "resend": "^6.17.0"
+    "drizzle-orm": "^0.45.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@cloudflare/vitest-pool-workers": "^0.18.0",
     "@vitest/coverage-v8": "^4.1.9",
     "drizzle-kit": "^0.31.10",
     "typescript": "^5.9.3",

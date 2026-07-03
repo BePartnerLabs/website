@@ -1,16 +1,9 @@
 import type { APIRoute } from 'astro';
-import { Resend } from 'resend';
-
-const TO_EMAIL = 'info@bepartnerlabs.com';
-const FROM_EMAIL = 'Be Partner Labs <onboarding@resend.dev>';
+import { env } from 'cloudflare:workers';
+import { getDb } from '../../db/client';
+import { contactSubmissions } from '../../db/schema';
 
 const VALID_INTENTS = ['discovery', 'partnership', 'general'];
-
-const INTENT_LABELS: Record<string, string> = {
-  discovery: 'Discovery Sprint',
-  partnership: 'Partnership',
-  general: 'General',
-};
 
 interface ContactPayload {
   name: string;
@@ -32,7 +25,6 @@ function validatePayload(body: unknown): body is ContactPayload {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  // Parse JSON body
   let body: unknown;
   try {
     body = await request.json();
@@ -51,55 +43,24 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const { name, email, company, message, intent } = body;
-  const intentLabel = INTENT_LABELS[intent] ?? intent;
   const safeIntent = VALID_INTENTS.includes(intent) ? intent : 'general';
 
-  const apiKey = import.meta.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('[contact API] RESEND_API_KEY is not set');
-    return new Response(
-      JSON.stringify({ success: false, error: 'Service temporarily unavailable. Please try again later.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
-  }
-
-  const resend = new Resend(apiKey);
-
-  const emailHtml = `
-    <h2>New Contact Request</h2>
-    <p><strong>Intent:</strong> ${intentLabel}</p>
-    <hr/>
-    <p><strong>Name:</strong> ${name}</p>
-    <p><strong>Email:</strong> ${email}</p>
-    ${company ? `<p><strong>Company:</strong> ${company}</p>` : ''}
-    <hr/>
-    <p><strong>Message:</strong></p>
-    <p>${message.replace(/\n/g, '<br/>')}</p>
-  `;
-
   try {
-    const { error } = await resend.emails.send({
-      from: FROM_EMAIL,
-      to: TO_EMAIL,
-      subject: `[BePartnerLabs] Contact — ${intentLabel} from ${name}`,
-      html: emailHtml,
-      replyTo: email,
+    const db = getDb(env.DB);
+    await db.insert(contactSubmissions).values({
+      name,
+      email,
+      company: company || null,
+      message,
+      intent: safeIntent,
     });
-
-    if (error) {
-      console.error('[contact API] Resend error:', error);
-      return new Response(
-        JSON.stringify({ success: false, error: 'Failed to send message. Please try again later.' }),
-        { status: 500, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
 
     return new Response(
       JSON.stringify({ success: true }),
       { status: 200, headers: { 'Content-Type': 'application/json' } }
     );
   } catch (err) {
-    console.error('[contact API] Unexpected error:', err);
+    console.error('[contact API] D1 insert failed:', err);
     return new Response(
       JSON.stringify({ success: false, error: 'Service temporarily unavailable. Please try again later.' }),
       { status: 500, headers: { 'Content-Type': 'application/json' } }
