@@ -23,20 +23,20 @@ const {
 } = Astro.props
 const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined)
 ---
-<div class={`bpl-textarea-wrap ${className}`}>
+<div class={`bp-field ${className}`}>
   {label && (
-    <label class="bpl-textarea-label" for={inputId}>
+    <label class="bp-field__label" for={inputId}>
       {label}
-      {required && <span class="bpl-textarea-required" aria-hidden="true"> *</span>}
+      {required && <span aria-hidden="true"> *</span>}
     </label>
   )}
   <textarea
-    class="bpl-textarea"
+    class="bp-input"
     id={inputId}
     name={name}
     placeholder={placeholder}
     rows={rows}
     required={required}
   >{value ?? ''}</textarea>
-  {hint && <span class="bpl-textarea-hint">{hint}</span>}
+  {hint && <span class="bp-field__hint">{hint}</span>}
 </div>
