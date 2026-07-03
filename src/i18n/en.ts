@@ -93,9 +93,9 @@ founders: {
     title: '45+ <strong>years</strong>, embedded as <strong>partners</strong>.',
     sub: 'No account managers. No layered teams. The three founders work directly with you, every sprint.',
     items: [
-      { name: 'Jorge Saud', role: 'Co-Founder & Director of Technology', initials: 'JS', bio: 'Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects shipped. Industrial-engineering rigor: bottleneck thinking, process optimization, zero over-engineering.', stat: '30+', statLabel: 'projects' },
-      { name: 'Edgar Yanez', role: 'Co-Founder & Director of Design', initials: 'EY', bio: "15+ years leading design at the highest level of Chilean corporate and financial services. Currently heads design at one of LATAM's largest retail and insurance conglomerates.", stat: '15+', statLabel: 'years at scale' },
-      { name: 'Mauricio Naranjo', role: 'Co-Founder & Director of Operations', initials: 'MN', bio: '15+ years delivering complex digital projects across fintech, telco, and large-scale retail at national scale in Chile. Operational discipline, clean handoffs, commitments that hold.', stat: 'Fintech', statLabel: 'Telco · Retail' },
+      { role: 'Technology', roleFull: 'Co-Founder & CTO', initials: 'TEC', bio: 'Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects delivered. Industrial engineering rigor: bottleneck thinking, process optimization, zero over-engineering.', stat: '30+', statLabel: 'projects' },
+      { role: 'Design', roleFull: 'Co-Founder & Design Director', initials: 'DIS', bio: '15+ years leading design at the highest level of corporate and financial services. Experience directing design teams at global-scale retail and insurance conglomerates.', stat: '15+', statLabel: 'years at scale' },
+      { role: 'Operations', roleFull: 'Co-Founder & COO', initials: 'OPS', bio: '15+ years delivering complex digital projects in fintech, telco and retail at global scale. Operational discipline, clean handoffs, commitments that are kept.', stat: 'Fintech', statLabel: 'Telco · Retail' },
     ],
   },
   faq: {
