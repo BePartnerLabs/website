@@ -9,7 +9,14 @@ const altLang = lang === 'es' ? 'en' : 'es'
 
 const navCollection = lang === 'es' ? await getCollection('navEs') : await getCollection('navEn')
 const navData = navCollection.find(e => e.id === 'main')?.data
-const navItems = navData?.items ?? []
+const homeHref = lang === 'es' ? '/' : '/en'
+// Nav items are same-page anchors (#how-we-work, etc) that only exist on the
+// homepage — prefix with the homepage path so they still work from other
+// pages (e.g. /contact), where a bare #anchor would silently do nothing.
+const navItems = (navData?.items ?? []).map(item => ({
+  ...item,
+  href: item.href.startsWith('#') ? `${homeHref}${item.href}` : item.href,
+}))
 const navCta = navData?.cta ?? { label: t.nav.cta, href: lang === 'es' ? '/contact?intent=general' : '/en/contact?intent=general' }
 ---
 <header class="site-header">
@@ -346,12 +353,14 @@ const navCta = navData?.cta ?? { label: t.nav.cta, href: lang === 'es' ? '/conta
 
   // ── Active nav link via IntersectionObserver ──
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
-  const sectionIds = [...navLinks].map(a => a.getAttribute('href')!.slice(1))
+  // href is now `#id` or `/en#id` (prefixed so it works from other pages) —
+  // the id is always whatever follows the last '#'.
+  const sectionIds = [...navLinks].map(a => a.getAttribute('href')!.split('#').pop()!)
   const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
 
   const setActive = (id: string) => {
     navLinks.forEach(a => {
-      const isActive = a.getAttribute('href') === `#${id}`
+      const isActive = a.getAttribute('href')!.endsWith(`#${id}`)
       a.classList.toggle('is-active', isActive)
     })
   }
