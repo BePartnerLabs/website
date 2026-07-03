@@ -5,17 +5,17 @@ const { t } = Astro.props
 const { problem, hiddenCost, reframe } = t.narrative
 ---
 <section class="narrative" data-section="narrative">
-  <div class="narrative__block">
+  <div class="bp-content-grid narrative__block">
     <div class="narrative__eyebrow">{problem.eyebrow}</div>
     <h2 class="narrative__title">{problem.title}</h2>
     <p class="narrative__body">{problem.body}</p>
   </div>
-  <div class="narrative__block">
+  <div class="bp-content-grid narrative__block narrative__block--right">
     <div class="narrative__eyebrow">{hiddenCost.eyebrow}</div>
     <h2 class="narrative__title">{hiddenCost.title}</h2>
     <p class="narrative__body">{hiddenCost.body}</p>
   </div>
-  <div class="narrative__block narrative__block--reframe">
+  <div class="bp-content-grid narrative__block narrative__block--reframe">
     <h2 class="narrative__title">{reframe.title}</h2>
     <p class="narrative__body">{reframe.body}</p>
   </div>
@@ -24,19 +24,27 @@ const { problem, hiddenCost, reframe } = t.narrative
 <style>
 .narrative {
   background: var(--bp-color-bg);
-  padding: var(--bp-space-24) var(--bp-space-8);
+  padding-block: var(--bp-space-24);
   display: flex;
   flex-direction: column;
   gap: var(--bp-space-24);
 }
-.narrative__block {
+.narrative__block :global(> *) {
   max-width: 680px;
-  margin: 0 auto;
-  text-align: center;
+}
+.narrative__block--right {
+  justify-items: end;
+}
+.narrative__block--right :global(> *) {
+  text-align: right;
 }
 .narrative__block--reframe {
   padding-top: var(--bp-space-16);
   border-top: 1px solid var(--bp-color-border);
+  justify-items: center;
+}
+.narrative__block--reframe :global(> *) {
+  text-align: center;
 }
 .narrative__eyebrow {
   font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
@@ -58,6 +66,8 @@ const { problem, hiddenCost, reframe } = t.narrative
 }
 
 @container page (max-width: 680px) {
-  .narrative { padding: var(--bp-space-16) var(--bp-space-5); gap: var(--bp-space-16); }
+  .narrative { padding-block: var(--bp-space-16); gap: var(--bp-space-16); }
+  .narrative__block--right { justify-items: start; }
+  .narrative__block--right :global(> *) { text-align: left; }
 }
 </style>
