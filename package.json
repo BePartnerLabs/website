@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "wrangler pages deploy dist",
-    "deploy:worker": "wrangler deploy",
+    "deploy:worker": "wrangler d1 migrations apply bpl-website --remote && wrangler deploy",
     "astro": "astro",
     "test": "vitest run",
     "test:watch": "vitest",

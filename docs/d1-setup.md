@@ -1,34 +1,24 @@
 # D1 setup for contact form storage
 
-Contact form submissions are stored in a Cloudflare D1 database (`contact_submissions` table) via Drizzle ORM. There is no email step — submissions land in D1 only; read them via `wrangler d1 execute` or the Cloudflare dashboard's D1 browser for now.
+Contact form submissions are stored in a Cloudflare D1 database (`contact_submissions` table) via Drizzle ORM. There is no email step — submissions land in D1 only; read them via `wrangler d1 execute` or the Cloudflare dashboard's D1 browser.
 
-## One-time setup (run these yourself — needs your Cloudflare login)
+## Status (already done)
 
-1. **Create the database:**
-   ```sh
-   wrangler d1 create bpl-website
-   ```
-   This prints a `database_id`. Copy it.
+- Database created: `bpl-website` (`wrangler d1 create bpl-website`)
+- Real `database_id` wired into `wrangler.jsonc`
+- Migration `0000_broken_doomsday.sql` applied to the real database via `wrangler d1 migrations apply bpl-website --remote`
 
-2. **Put the real ID into `wrangler.jsonc`:**
-   Replace `"REPLACE_WITH_DATABASE_ID"` in the `d1_databases` block with the ID from step 1.
+## Automated migrations on deploy
 
-3. **Apply the migration to the real (remote) database using Drizzle:**
-   Drizzle's own migrator (`drizzle-kit migrate`) talks to D1 over Cloudflare's HTTP API, so it needs three env vars — set them in `.env` (copy `.env.example`) or export them in your shell:
-   - `CLOUDFLARE_ACCOUNT_ID` — Cloudflare dashboard → right sidebar of any page, or `wrangler whoami`
-   - `CLOUDFLARE_D1_DATABASE_ID` — the ID from step 1 (same one you put in `wrangler.jsonc`)
-   - `CLOUDFLARE_D1_TOKEN` — an API token with D1 edit permission (Cloudflare dashboard → My Profile → API Tokens → Create Token → "D1" template, or add the `D1:Edit` permission to a custom token)
+`deploy:worker` (`npm run deploy:worker` / `pnpm run deploy:worker`) runs `wrangler d1 migrations apply bpl-website --remote` before `wrangler deploy`. **This needs no extra secrets** — Workers Builds is already authenticated as your Cloudflare account for the deploy step, and `wrangler d1 migrations` uses that same auth.
 
-   Then run:
-   ```sh
-   pnpm exec drizzle-kit migrate
-   ```
+To make Cloudflare actually run this on every deploy: **Cloudflare dashboard → Workers & Pages → website → Settings → Build → Deploy command** → set it to `pnpm run deploy:worker` (overriding the default `wrangler deploy`).
 
-4. **Redeploy** (or let the next Workers Build pick up the new `wrangler.jsonc`) so the `DB` binding is live in production.
+Migrations are tracked by `wrangler d1 migrations apply` in the database's own `d1_migrations` table — it only applies migrations not already applied, so this is safe to run on every deploy even when there's nothing new.
 
 ## Local development
 
-Local dev uses a separate, local-only D1 simulation (no real Cloudflare account needed) — apply the migration there once:
+Local dev uses a separate, local-only D1 simulation (no real Cloudflare account needed):
 
 ```sh
 wrangler d1 migrations apply bpl-website --local
@@ -40,8 +30,13 @@ Query it directly to inspect submissions during development:
 wrangler d1 execute bpl-website --local --command "SELECT * FROM contact_submissions ORDER BY created_at DESC"
 ```
 
+Query the real database the same way, with `--remote` instead of `--local`.
+
 ## Changing the schema later
 
 1. Edit `src/db/schema.ts`.
-2. `pnpm exec drizzle-kit generate` — writes a new SQL file to `migrations/`.
-3. `wrangler d1 migrations apply bpl-website --local` (to test locally) then `pnpm exec drizzle-kit migrate` (to apply to the real database, needs the env vars from step 3 above).
+2. `pnpm exec drizzle-kit generate` — writes a new numbered `.sql` file to `migrations/` (Drizzle's schema-diffing, used only to *generate* the SQL — not to apply it; see note below).
+3. `wrangler d1 migrations apply bpl-website --local` to test locally.
+4. Either let the next deploy apply it automatically (see above), or run `wrangler d1 migrations apply bpl-website --remote` yourself.
+
+**Do not use `drizzle-kit migrate` against this database.** It tracks applied migrations separately from `wrangler d1 migrations apply` (different tracking table), and since this database's migration history is tracked via wrangler, mixing the two would make `drizzle-kit migrate` try to re-run migration `0000` and fail with a "table already exists" error. Drizzle is used here only to *generate* the SQL from the schema — `wrangler d1 migrations apply` is the single source of truth for what's actually been applied.
