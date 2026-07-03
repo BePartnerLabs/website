@@ -1,0 +1,40 @@
+---
+import type { Translations } from '../../i18n/es'
+interface Props { t: Translations }
+const { t } = Astro.props
+const s = t.proof
+---
+<section class="proof" data-section="proof">
+  <div class="proof__inner">
+    <div class="proof__eyebrow">{s.eyebrow}</div>
+    <h2 class="proof__title">{s.title}</h2>
+    <p class="proof__body">{s.body}</p>
+  </div>
+</section>
+
+<style>
+.proof {
+  background: var(--bp-color-bg-subtle);
+  padding: var(--bp-space-24) var(--bp-space-8);
+  border-top: 1px solid var(--bp-color-border);
+  border-bottom: 1px solid var(--bp-color-border);
+}
+.proof__inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.proof__eyebrow {
+  font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--bp-primary-hover);
+  margin-bottom: var(--bp-space-4);
+}
+.proof__title {
+  font: 600 var(--bp-text-2xl)/1.2 var(--bp-font-sans);
+  letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0 0 var(--bp-space-4);
+}
+.proof__body {
+  font: 400 var(--bp-text-lg)/1.6 var(--bp-font-sans);
+  color: var(--bp-color-text-muted); margin: 0;
+}
+
+@container page (max-width: 680px) {
+  .proof { padding: var(--bp-space-16) var(--bp-space-5); }
+}
+</style>
