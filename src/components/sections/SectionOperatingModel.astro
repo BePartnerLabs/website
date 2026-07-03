@@ -1,0 +1,43 @@
+---
+import type { Translations } from '../../i18n/es'
+import Card from '../ds/Card.astro'
+interface Props { t: Translations }
+const { t } = Astro.props
+const s = t.operatingModel
+---
+<section class="operating-model" id="operating-model" data-section="operating-model">
+  <div class="operating-model__inner">
+    <Card>
+      <div class="om-card__eyebrow">{s.eyebrow}</div>
+      <h2 class="om-card__title">{s.title}</h2>
+      <p class="om-card__body">{s.body}</p>
+      <p class="om-card__support">{s.supportLine}</p>
+    </Card>
+  </div>
+</section>
+
+<style>
+.operating-model { background: var(--bp-color-bg); padding: var(--bp-space-24) var(--bp-space-8); }
+.operating-model__inner { max-width: 760px; margin: 0 auto; }
+.om-card__eyebrow {
+  font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--bp-primary-hover);
+  margin-bottom: var(--bp-space-4);
+}
+.om-card__title {
+  font: 600 var(--bp-text-2xl)/1.2 var(--bp-font-sans);
+  letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0 0 var(--bp-space-4);
+}
+.om-card__body {
+  font: 400 var(--bp-text-lg)/1.55 var(--bp-font-sans); color: var(--bp-color-text);
+  margin: 0 0 var(--bp-space-4);
+}
+.om-card__support {
+  font: 400 var(--bp-text-base)/1.55 var(--bp-font-sans); color: var(--bp-color-text-muted);
+  margin: 0;
+}
+
+@container page (max-width: 680px) {
+  .operating-model { padding: var(--bp-space-16) var(--bp-space-5); }
+}
+</style>
