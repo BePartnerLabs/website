@@ -169,13 +169,26 @@ const twitterHandle = '@BePartnerLabs'
 </html>
 
 <style is:global>
-  @import '../styles/tokens.css';
+  @import '@be-partner-labs/ds/full';
   @import '../styles/animations.css';
+
+  .bpl-skip-link {
+    position: absolute; top: -100px; left: 16px; z-index: 9999;
+    padding: 8px 16px; background: var(--bp-color-text); color: var(--bp-color-bg);
+    font-weight: 500; border-radius: var(--bp-radius-md);
+    text-decoration: none;
+    transition: top var(--bp-duration-fast) var(--bp-ease);
+  }
+  .bpl-skip-link:focus { top: 16px; }
+
+  html, body { margin: 0; padding: 0; background: var(--bp-color-bg); color: var(--bp-color-text); font-family: var(--bp-font-sans); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  ::selection { background: var(--bp-primary); color: var(--bp-primary-fg); }
 
   *, *::before, *::after { box-sizing: border-box; }
 
   body {
-    margin: 0;
     container-type: inline-size;
     container-name: page;
   }
