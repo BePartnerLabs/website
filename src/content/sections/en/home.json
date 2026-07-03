@@ -65,10 +65,6 @@
     "sub": "A 30-minute website growth review — what's working, what's costing you leads, and whether a sprint is worth it. No pitch deck.",
     "button": "Book the call →"
   },
-  "stack": {
-    "label": "Stack & integrations",
-    "items": ["Astro", "Next.js", "Payload CMS", "GSAP", "Google Analytics", "Looker Studio", "Resend", "Salesforce", "Odoo", "HubSpot", "Make", "Zapier"]
-  },
   "footer": {
     "note": "Be Partner Labs · Based in Santiago, Chile · Global reach",
     "rights": "© 2026 Be Partner Labs. Honesty is not a value on a slide."

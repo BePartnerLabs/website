@@ -5,17 +5,17 @@ const { t } = Astro.props
 const { problem, hiddenCost, reframe } = t.narrative
 ---
 <section class="narrative" data-section="narrative">
-  <div class="bp-content-grid narrative__block">
+  <div class="bp-content-grid bpl-animate--from-left narrative__block">
     <div class="narrative__eyebrow">{problem.eyebrow}</div>
     <h2 class="narrative__title">{problem.title}</h2>
     <p class="narrative__body">{problem.body}</p>
   </div>
-  <div class="bp-content-grid narrative__block narrative__block--right">
+  <div class="bp-content-grid bpl-animate--from-right narrative__block narrative__block--right">
     <div class="narrative__eyebrow">{hiddenCost.eyebrow}</div>
     <h2 class="narrative__title">{hiddenCost.title}</h2>
     <p class="narrative__body">{hiddenCost.body}</p>
   </div>
-  <div class="bp-content-grid narrative__block narrative__block--reframe">
+  <div class="bp-content-grid bpl-animate narrative__block narrative__block--reframe">
     <h2 class="narrative__title">{reframe.title}</h2>
     <p class="narrative__body">{reframe.body}</p>
   </div>

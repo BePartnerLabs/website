@@ -8,7 +8,7 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
 ---
 <section class="final-cta">
   <div class="bp-content-grid">
-   <div class="final-cta__inner">
+   <div class="bpl-scale-reveal final-cta__inner">
     <div class="final-cta__watermark" aria-hidden="true">
       <BPLMark size={400} variant="watermark" />
     </div>
@@ -16,7 +16,7 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
       <div class="final-cta__eyebrow">{s.eyebrow}</div>
       <h2 class="final-cta__title" set:html={s.title} />
       <p class="final-cta__sub">{s.sub}</p>
-      <a href={contactHref} class="bp-btn final-cta__btn">{s.button}</a>
+      <a href={contactHref} class="bp-btn bpl-btn-lift final-cta__btn">{s.button}</a>
     </div>
    </div>
   </div>
@@ -26,7 +26,7 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
 .final-cta {
   background: var(--bp-color-bg);
   padding-block: var(--bp-space-24);
-  --cta-bg:     light-dark(var(--bp-color-text), hsl(from var(--bp-primary) h s calc(l * 0.4)));
+  --cta-bg:     light-dark(#2e2b27, hsl(from var(--bp-primary) h s calc(l * 0.4)));
 
 }
 .final-cta__inner {
