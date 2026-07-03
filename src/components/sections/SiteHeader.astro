@@ -207,6 +207,12 @@ const navCta = navData?.cta ?? { label: t.nav.cta, href: lang === 'es' ? '/conta
   background: color-mix(in srgb, var(--bp-color-text) 55%, transparent);
   opacity: 0;
   pointer-events: none;
+}
+/* Transition is opt-in via JS after first paint (see script below) — without
+   this, a cold/uncached load can flash the backdrop/drawer at their default
+   position before the stylesheet applies, and the transition animates that
+   flash into view as a visible slide-in on every page load. */
+.nav-backdrop--ready {
   transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 :global(.nav-backdrop.is-open) {
@@ -231,6 +237,8 @@ const navCta = navData?.cta ?? { label: t.nav.cta, href: lang === 'es' ? '/conta
   padding: var(--bp-space-6);
   gap: var(--bp-space-6);
   transform: translateX(100%);
+}
+.nav-drawer--ready {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 :global(.nav-drawer.is-open) {
@@ -326,6 +334,15 @@ const navCta = navData?.cta ?? { label: t.nav.cta, href: lang === 'es' ? '/conta
   const drawer   = document.getElementById('mobile-drawer')!
   const backdrop = document.getElementById('nav-backdrop')!
   const closeBtn = document.getElementById('nav-close')!
+
+  // Enable the slide/fade transitions only after the first paint has
+  // settled, so the drawer's initial (hidden) position is never animated.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      drawer.classList.add('nav-drawer--ready')
+      backdrop.classList.add('nav-backdrop--ready')
+    })
+  })
 
   function open() {
     toggle.classList.add('is-open')
