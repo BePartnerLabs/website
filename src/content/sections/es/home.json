@@ -40,7 +40,7 @@
     "title": "Seis <strong>engagements</strong>. Cada uno con <strong>valor independiente</strong>.",
     "intro": "Sin retainers empaquetados. Cada artefacto se aprueba por sí solo — para que puedas detener o continuar con información completa.",
     "items": [
-      { "n": "01", "name": "Discovery Sprint", "dur": "2 semanas · alcance fijo", "desc": "Segmentación de audiencia, customer journeys, IA, estrategia SEO, baseline de KPIs, backlog priorizado. Cada artefacto aprobable de forma independiente.", "tags": ["Estrategia", "Research", "IA"] },
+      { "n": "01", "name": "Discovery Sprint", "dur": "2 semanas · alcance fijo", "desc": "Segmentación de audiencia, customer journeys, IA, estrategia SEO, baseline de KPIs, backlog priorizado. Ideal si no tienes claro si necesitas una agencia o un partner — el sprint te lo aclara. Cada artefacto aprobable de forma independiente.", "tags": ["Estrategia", "Research", "IA"] },
       { "n": "02", "name": "Web Performance Partnership", "dur": "Por sprint · 6–12 semanas", "desc": "Sprints embebidos para mejorar conversión, generación de leads, tráfico orgánico y retención. Co-propiedad del resultado.", "tags": ["Conversión", "Growth"] },
       { "n": "03", "name": "Auditoría de Stack", "dur": "1 semana · roadmap", "desc": "Mapeamos tu stack — forms, CRM, automatización, analytics. Identificamos desperdicio y gaps. Roadmap de migración. Sin nueva complejidad.", "tags": ["Ops", "Auditoría"] },
       { "n": "04", "name": "SEO por Segmento", "dur": "4 semanas · arquitectura", "desc": "SEO long-tail construido sobre tus segmentos reales de comprador — no keywords genéricas. Atado a objetivos de conversión.", "tags": ["SEO", "Contenido"] },
@@ -84,14 +84,15 @@
     "title": "45+ <strong>años</strong>, embebidos como <strong>partners</strong>.",
     "sub": "Sin account managers. Sin capas de equipos. Los tres fundadores trabajan contigo directamente, cada sprint.",
     "items": [
-      { "name": "Jorge Saud", "role": "Co-Founder & Director de Tecnología", "initials": "JS", "bio": "Arquitecto de Soluciones, 13+ años. Ex-CTO liderando equipos de 25+. 30+ proyectos entregados. Rigor de ingeniería industrial: pensamiento de cuellos de botella, optimización de procesos, cero sobre-ingeniería.", "stat": "30+", "statLabel": "proyectos" },
-      { "name": "Edgar Yanez", "role": "Co-Founder & Director de Diseño", "initials": "EY", "bio": "15+ años liderando diseño al más alto nivel del corporativo y servicios financieros chilenos. Actualmente dirige diseño en uno de los conglomerados de retail y seguros más grandes de LATAM.", "stat": "15+", "statLabel": "años a escala" },
-      { "name": "Mauricio Naranjo", "role": "Co-Founder & Director de Operaciones", "initials": "MN", "bio": "15+ años entregando proyectos digitales complejos en fintech, telco y retail a escala nacional en Chile. Disciplina operativa, handoffs limpios, compromisos que se cumplen.", "stat": "Fintech", "statLabel": "Telco · Retail" }
+      { "role": "Tecnología", "roleFull": "Co-Founder & Director de Tecnología", "initials": "TEC", "bio": "Arquitecto de Soluciones, 13+ años. Ex-CTO liderando equipos de 25+. 30+ proyectos entregados. Rigor de ingeniería industrial: pensamiento de cuellos de botella, optimización de procesos, cero sobre-ingeniería.", "stat": "30+", "statLabel": "proyectos" },
+      { "role": "Diseño", "roleFull": "Co-Founder & Director de Diseño", "initials": "DIS", "bio": "15+ años liderando diseño al más alto nivel del corporativo y servicios financieros. Experiencia dirigiendo equipos de diseño en conglomerados de retail y seguros a escala global.", "stat": "15+", "statLabel": "años a escala" },
+      { "role": "Operaciones", "roleFull": "Co-Founder & Director de Operaciones", "initials": "OPS", "bio": "15+ años entregando proyectos digitales complejos en fintech, telco y retail a escala global. Disciplina operativa, handoffs limpios, compromisos que se cumplen.", "stat": "Fintech", "statLabel": "Telco · Retail" }
     ]
   },
   "faq": {
     "eyebrow": "Preguntas frecuentes",
     "items": [
+      { "q": "¿Necesito una agencia o un partner como ustedes?", "a": "Depende de qué tan definido esté el problema. Si ya sabes exactamente qué construir, una agencia con más manos puede ser más rápida. Si no estás seguro de dónde está la fuga — conversión, tráfico, retención — un Discovery Sprint de 2 semanas te lo muestra, sin comprometerte a nada más." },
       { "q": "¿En qué se diferencia esto de un retainer de agencia?", "a": "Cobramos por resultado, no por horas. Cada engagement tiene alcance definido, métrica de éxito medible y artefactos con valor independiente. Puedes detener después de cualquier sprint con todo documentado y aprobado." },
       { "q": "¿Qué significa \"upside compartido\" en la práctica?", "a": "En Growth Partnerships, parte de nuestra compensación está atada a la métrica comprometida. Crecemos cuando creces. Tenemos la misma piel en el juego que tu equipo interno." },
       { "q": "¿Necesitamos usar herramientas específicas?", "a": "No. Mapeamos tu stack actual y lo mejoramos. Si hay que migrar construimos un roadmap, pero introducir complejidad nueva es el último recurso, no el primero." },
@@ -102,11 +103,11 @@
   "finalCta": {
     "eyebrow": "Honestidad como principio operativo",
     "title": "Si <strong>no nos necesitas</strong>, te lo decimos.",
-    "sub": "Una llamada de 30 minutos para ver si un sprint es el siguiente paso correcto. Sin pitch deck.",
+    "sub": "Una llamada de 30 minutos para ver si necesitas una agencia, un partner, o nada de esto. Sin pitch deck.",
     "button": "Reservar la llamada →"
   },
   "footer": {
-    "note": "Be Partner Labs · Santiago · Bogotá · Ciudad de México",
+    "note": "Be Partner Labs · Con sede en Santiago, Chile · Alcance global",
     "rights": "© 2026 Be Partner Labs. La honestidad no es un valor en un slide."
   },
   "theme": {

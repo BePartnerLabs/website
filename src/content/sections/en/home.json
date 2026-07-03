@@ -40,7 +40,7 @@
     "title": "Six <strong>engagements</strong>. Each with <strong>independent value</strong>.",
     "intro": "No bundled retainers. Each artifact stands on its own — so you can stop or continue with full information.",
     "items": [
-      { "n": "01", "name": "Discovery Sprint", "dur": "2 weeks · fixed scope", "desc": "Audience segmentation, customer journeys, AI, SEO strategy, KPI baseline, prioritized backlog. Each artifact independently approvable.", "tags": ["Strategy", "Research", "AI"] },
+      { "n": "01", "name": "Discovery Sprint", "dur": "2 weeks · fixed scope", "desc": "Audience segmentation, customer journeys, AI, SEO strategy, KPI baseline, prioritized backlog. Ideal if you're not sure whether you need an agency or a partner — the sprint makes it clear. Each artifact independently approvable.", "tags": ["Strategy", "Research", "AI"] },
       { "n": "02", "name": "Web Performance Partnership", "dur": "Per sprint · 6–12 weeks", "desc": "Embedded sprints to improve conversion, lead generation, organic traffic and retention. Shared ownership of results.", "tags": ["Conversion", "Growth"] },
       { "n": "03", "name": "Stack Audit", "dur": "1 week · roadmap", "desc": "We map your stack — forms, CRM, automation, analytics. We identify waste and gaps. Migration roadmap. No new complexity.", "tags": ["Ops", "Audit"] },
       { "n": "04", "name": "Segment SEO", "dur": "4 weeks · architecture", "desc": "Long-tail SEO built on your real buyer segments — not generic keywords. Tied to conversion goals.", "tags": ["SEO", "Content"] },
@@ -84,14 +84,15 @@
     "title": "45+ <strong>years</strong>, embedded as <strong>partners</strong>.",
     "sub": "No account managers. No team layers. All three founders work with you directly, every sprint.",
     "items": [
-      { "name": "Jorge Saud", "role": "Co-Founder & CTO", "initials": "JS", "bio": "Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects delivered. Industrial engineering rigor: bottleneck thinking, process optimization, zero over-engineering.", "stat": "30+", "statLabel": "projects" },
-      { "name": "Edgar Yanez", "role": "Co-Founder & Design Director", "initials": "EY", "bio": "15+ years leading design at the highest level of Chilean corporate and financial services. Currently leads design at one of LATAM's largest retail and insurance conglomerates.", "stat": "15+", "statLabel": "years at scale" },
-      { "name": "Mauricio Naranjo", "role": "Co-Founder & COO", "initials": "MN", "bio": "15+ years delivering complex digital projects in fintech, telco and retail at national scale in Chile. Operational discipline, clean handoffs, commitments that are kept.", "stat": "Fintech", "statLabel": "Telco · Retail" }
+      { "role": "Technology", "roleFull": "Co-Founder & CTO", "initials": "TEC", "bio": "Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects delivered. Industrial engineering rigor: bottleneck thinking, process optimization, zero over-engineering.", "stat": "30+", "statLabel": "projects" },
+      { "role": "Design", "roleFull": "Co-Founder & Design Director", "initials": "DIS", "bio": "15+ years leading design at the highest level of corporate and financial services. Experience directing design teams at global-scale retail and insurance conglomerates.", "stat": "15+", "statLabel": "years at scale" },
+      { "role": "Operations", "roleFull": "Co-Founder & COO", "initials": "OPS", "bio": "15+ years delivering complex digital projects in fintech, telco and retail at global scale. Operational discipline, clean handoffs, commitments that are kept.", "stat": "Fintech", "statLabel": "Telco · Retail" }
     ]
   },
   "faq": {
     "eyebrow": "Frequently asked questions",
     "items": [
+      { "q": "Do I need an agency or a partner like you?", "a": "It depends on how well-defined the problem is. If you already know exactly what to build, an agency with more hands might be faster. If you're not sure where the leak is — conversion, traffic, retention — a 2-week Discovery Sprint shows you, with no further commitment." },
       { "q": "How is this different from an agency retainer?", "a": "We charge for results, not hours. Each engagement has a defined scope, measurable success metric and artifacts with independent value. You can stop after any sprint with everything documented and approved." },
       { "q": "What does 'shared upside' mean in practice?", "a": "In Growth Partnerships, part of our compensation is tied to the committed metric. We grow when you grow. We have the same skin in the game as your internal team." },
       { "q": "Do we need to use specific tools?", "a": "No. We map your current stack and improve it. If migration is needed we build a roadmap, but introducing new complexity is the last resort, not the first." },
@@ -102,11 +103,11 @@
   "finalCta": {
     "eyebrow": "Honesty as an operating principle",
     "title": "If <strong>you don't need us</strong>, we'll tell you.",
-    "sub": "A 30-minute call to see if a sprint is the right next step. No pitch deck.",
+    "sub": "A 30-minute call to see if you need an agency, a partner, or neither. No pitch deck.",
     "button": "Book the call →"
   },
   "footer": {
-    "note": "Be Partner Labs · Santiago · Bogotá · Mexico City",
+    "note": "Be Partner Labs · Based in Santiago, Chile · Global reach",
     "rights": "© 2026 Be Partner Labs. Honesty is not a value on a slide."
   },
   "theme": {
