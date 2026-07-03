@@ -1,8 +1,8 @@
 {
   "items": [
-    { "key": "services",     "label": "Services",    "href": "#services" },
-    { "key": "partnership",  "label": "Partnership",  "href": "#partner" },
-    { "key": "about",        "label": "About",        "href": "#founders" },
+    { "key": "services",     "label": "Services",    "href": "#how-we-work" },
+    { "key": "about",        "label": "About",        "href": "#operating-model" },
+    { "key": "partnership",  "label": "Partnership",  "href": "#transparency" },
     { "key": "faq",          "label": "FAQ",          "href": "#faq" }
   ],
   "cta": {

@@ -7,7 +7,8 @@ const s = t.finalCta
 const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact?intent=partnership'
 ---
 <section class="final-cta">
-  <div class="final-cta__inner">
+  <div class="bp-content-grid">
+   <div class="final-cta__inner">
     <div class="final-cta__watermark" aria-hidden="true">
       <BPLMark size={400} variant="watermark" />
     </div>
@@ -17,19 +18,18 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
       <p class="final-cta__sub">{s.sub}</p>
       <a href={contactHref} class="bp-btn final-cta__btn">{s.button}</a>
     </div>
+   </div>
   </div>
 </section>
 
 <style>
 .final-cta {
   background: var(--bp-color-bg);
-  padding: var(--bp-space-24) var(--bp-space-8);
+  padding-block: var(--bp-space-24);
   --cta-bg:     light-dark(var(--bp-color-text), hsl(from var(--bp-primary) h s calc(l * 0.4)));
 
 }
 .final-cta__inner {
-  max-width: 1080px;
-  margin: 0 auto;
   --_bg: var(--cta-bg, var(--bp-color-text));
   background: var(--_bg);
   color: var(--bp-color-bg);
@@ -64,7 +64,7 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
   margin: 0;
   color: inherit;
 }
-:global(.final-cta__title strong) { color: var(--bp-primary-fg); font-weight: 600; }
+:global(.final-cta__title strong) { color: var(--bp-primary); font-weight: 600; }
 .final-cta__sub {
   font: 400 18px/1.55 var(--bp-font-sans);
   color: color-mix(in srgb, var(--bp-color-bg) 75%, transparent);
@@ -74,7 +74,7 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
 .final-cta__btn { margin-top: 0; }
 
 @container page (max-width: 680px) {
-  .final-cta { padding: var(--bp-space-16) var(--bp-space-5); }
+  .final-cta { padding-block: var(--bp-space-16); }
   .final-cta__inner { padding: var(--bp-space-12) var(--bp-space-8); border-radius: 14px; }
 }
 </style>

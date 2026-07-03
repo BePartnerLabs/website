@@ -9,7 +9,7 @@ const schema = buildServiceSchema(s.items)
 ---
 <section class="how-we-work" id="how-we-work" data-section="how-we-work">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <div class="how-we-work__inner">
+  <div class="bp-content-grid how-we-work__inner">
     <div class="how-we-work__head">
       <div class="how-we-work__eyebrow">{s.eyebrow}</div>
       <h2 class="how-we-work__title">{s.title}</h2>
@@ -31,8 +31,7 @@ const schema = buildServiceSchema(s.items)
 </section>
 
 <style>
-.how-we-work { background: var(--bp-color-bg); padding: var(--bp-space-24) var(--bp-space-8); }
-.how-we-work__inner { max-width: 1080px; margin: 0 auto; }
+.how-we-work { background: var(--bp-color-bg); padding-block: var(--bp-space-24); }
 .how-we-work__head { max-width: 640px; margin: 0 auto var(--bp-space-16); text-align: center; }
 .how-we-work__eyebrow {
   font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
@@ -50,6 +49,24 @@ const schema = buildServiceSchema(s.items)
 .how-we-work__grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--bp-space-4);
   list-style: none; margin: 0 0 var(--bp-space-10); padding: 0;
+}
+/* Progressive enhancement: align name/duration/description rows across cards via subgrid.
+   No-op (falls back to independent card heights) in browsers without subgrid support. */
+@supports (grid-template-rows: subgrid) {
+  .how-we-work__grid { grid-template-rows: auto auto 1fr; }
+  .how-we-work__grid > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .how-we-work__grid > li > :global(.bp-card) {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .hw-card__name { grid-row: 1; }
+  .hw-card__dur  { grid-row: 2; }
+  .hw-card__desc { grid-row: 3; }
 }
 .hw-card__name { font: 600 var(--bp-text-lg)/1.2 var(--bp-font-sans); color: var(--bp-color-text); }
 .hw-card__dur {
@@ -69,6 +86,6 @@ const schema = buildServiceSchema(s.items)
   .how-we-work__grid { grid-template-columns: 1fr; }
 }
 @container page (max-width: 680px) {
-  .how-we-work { padding: var(--bp-space-16) var(--bp-space-5); }
+  .how-we-work { padding-block: var(--bp-space-16); }
 }
 </style>

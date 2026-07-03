@@ -4,8 +4,8 @@ interface Props { t: Translations }
 const { t } = Astro.props
 const s = t.transparency
 ---
-<section class="transparency" data-section="transparency">
-  <div class="transparency__inner">
+<section class="transparency" id="transparency" data-section="transparency">
+  <div class="bp-content-grid transparency__inner">
     <h2 class="transparency__title">{s.title}</h2>
     <p class="transparency__body">{s.body}</p>
   </div>
@@ -14,9 +14,9 @@ const s = t.transparency
 <style>
 .transparency {
   background: var(--bp-color-bg-subtle);
-  padding: var(--bp-space-20) var(--bp-space-8);
+  padding-block: var(--bp-space-20);
 }
-.transparency__inner { max-width: 620px; margin: 0 auto; text-align: center; }
+.transparency__inner :global(> *) { max-width: 620px; }
 .transparency__title {
   font: 600 var(--bp-text-2xl)/1.2 var(--bp-font-sans);
   letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0 0 var(--bp-space-4);
@@ -26,6 +26,6 @@ const s = t.transparency
 }
 
 @container page (max-width: 680px) {
-  .transparency { padding: var(--bp-space-16) var(--bp-space-5); }
+  .transparency { padding-block: var(--bp-space-16); }
 }
 </style>

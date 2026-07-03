@@ -6,7 +6,7 @@ const { t } = Astro.props
 const s = t.operatingModel
 ---
 <section class="operating-model" id="operating-model" data-section="operating-model">
-  <div class="operating-model__inner">
+  <div class="bp-content-grid operating-model__inner">
     <Card>
       <div class="om-card__eyebrow">{s.eyebrow}</div>
       <h2 class="om-card__title">{s.title}</h2>
@@ -17,8 +17,8 @@ const s = t.operatingModel
 </section>
 
 <style>
-.operating-model { background: var(--bp-color-bg); padding: var(--bp-space-24) var(--bp-space-8); }
-.operating-model__inner { max-width: 760px; margin: 0 auto; }
+.operating-model { background: var(--bp-color-bg); padding-block: var(--bp-space-24); }
+.operating-model__inner :global(> .bp-card) { width: 100%; max-width: 760px; margin: 0 auto; }
 .om-card__eyebrow {
   font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--bp-primary-hover);
@@ -38,6 +38,6 @@ const s = t.operatingModel
 }
 
 @container page (max-width: 680px) {
-  .operating-model { padding: var(--bp-space-16) var(--bp-space-5); }
+  .operating-model { padding-block: var(--bp-space-16); }
 }
 </style>

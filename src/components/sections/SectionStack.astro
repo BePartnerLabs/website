@@ -5,18 +5,19 @@ const { t } = Astro.props
 const s = t.stack
 ---
 <section class="stack" data-section="stack">
-  <div class="stack__inner">
+  <div class="bp-content-grid">
+   <div class="stack__inner">
     <span class="stack__label">{s.label}</span>
     <ul class="stack__list" role="list">
       {s.items.map(item => <li>{item}</li>)}
     </ul>
+   </div>
   </div>
 </section>
 
 <style>
-.stack { background: var(--bp-color-bg); padding: var(--bp-space-10) var(--bp-space-8); border-top: 1px solid var(--bp-color-border); }
+.stack { background: var(--bp-color-bg); padding-block: var(--bp-space-10); border-top: 1px solid var(--bp-color-border); }
 .stack__inner {
-  max-width: 1080px; margin: 0 auto;
   display: flex; align-items: center; gap: var(--bp-space-6); flex-wrap: wrap;
 }
 .stack__label {
@@ -31,7 +32,7 @@ const s = t.stack
 }
 
 @container page (max-width: 680px) {
-  .stack { padding: var(--bp-space-8) var(--bp-space-5); }
+  .stack { padding-block: var(--bp-space-8); }
   .stack__inner { flex-direction: column; align-items: flex-start; gap: var(--bp-space-3); }
 }
 </style>
