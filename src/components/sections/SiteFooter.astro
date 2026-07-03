@@ -4,13 +4,69 @@ import BPLMark from '../ds/BPLMark.astro'
 interface Props { t: Translations; lang: string }
 const { t, lang } = Astro.props
 ---
-<footer class="bp-footer">
-  <div class="bp-footer__inner">
-    <div class="bp-footer__brand">
+<footer class="site-footer">
+  <div class="bp-content-grid">
+   <div class="site-footer__inner">
+    <div class="site-footer__brand">
       <BPLMark size={20} />
-      <span class="bp-footer__logo">BePartner LABS</span>
-      <p class="bp-footer__tagline">{t.footer.note}</p>
+      <span class="site-footer__wordmark">BePartner</span>
+      <span class="site-footer__badge">LABS</span>
+      <span class="site-footer__note">{t.footer.note}</span>
     </div>
-    <div class="bp-footer__bottom">{t.footer.rights}</div>
+    <p class="site-footer__rights">{t.footer.rights}</p>
+   </div>
   </div>
 </footer>
+
+<style>
+/* Compact single-row footer — matches the site's established footer style
+   (a two-tier .bp-footer with a separate bottom bar reads as too tall for
+   what's essentially one line of brand info + copyright). */
+.site-footer {
+  background: var(--bp-color-bg);
+  padding-block: var(--bp-space-12);
+  border-top: 1px solid var(--bp-color-border);
+}
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bp-space-6);
+}
+.site-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--bp-space-2);
+}
+.site-footer__wordmark {
+  font: 600 14px/1 var(--bp-font-sans);
+  letter-spacing: -0.01em;
+  color: var(--bp-color-text);
+}
+.site-footer__badge {
+  font: 600 9px/1 var(--bp-font-mono);
+  letter-spacing: 0.16em;
+  padding: 2px 5px;
+  background: var(--bp-primary);
+  color: var(--bp-primary-fg);
+  border-radius: 3px;
+}
+.site-footer__note {
+  font: 500 11px/1 var(--bp-font-mono);
+  letter-spacing: 0.08em;
+  color: var(--bp-color-text-muted);
+  margin-left: var(--bp-space-4);
+}
+.site-footer__rights {
+  font: 500 11px/1 var(--bp-font-mono);
+  letter-spacing: 0.06em;
+  color: var(--bp-color-text-muted);
+  margin: 0;
+}
+
+@container page (max-width: 680px) {
+  .site-footer__inner { flex-direction: column; align-items: flex-start; }
+  .site-footer__note { display: none; }
+}
+</style>
