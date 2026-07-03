@@ -1,0 +1,31 @@
+---
+import type { Translations } from '../../i18n/es'
+interface Props { t: Translations }
+const { t } = Astro.props
+const s = t.transparency
+---
+<section class="transparency" data-section="transparency">
+  <div class="transparency__inner">
+    <h2 class="transparency__title">{s.title}</h2>
+    <p class="transparency__body">{s.body}</p>
+  </div>
+</section>
+
+<style>
+.transparency {
+  background: var(--bp-color-bg-subtle);
+  padding: var(--bp-space-20) var(--bp-space-8);
+}
+.transparency__inner { max-width: 620px; margin: 0 auto; text-align: center; }
+.transparency__title {
+  font: 600 var(--bp-text-2xl)/1.2 var(--bp-font-sans);
+  letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0 0 var(--bp-space-4);
+}
+.transparency__body {
+  font: 400 var(--bp-text-lg)/1.6 var(--bp-font-sans); color: var(--bp-color-text-muted); margin: 0;
+}
+
+@container page (max-width: 680px) {
+  .transparency { padding: var(--bp-space-16) var(--bp-space-5); }
+}
+</style>
