@@ -72,10 +72,6 @@ export const es = {
     sub: 'Una revisión de crecimiento web de 30 minutos — qué está funcionando, qué te está costando leads, y si un sprint vale la pena. Sin pitch deck.',
     button: 'Reservar la llamada →',
   },
-  stack: {
-    label: 'Stack e integraciones',
-    items: ['Astro', 'Next.js', 'Payload CMS', 'GSAP', 'Google Analytics', 'Looker Studio', 'Resend', 'Salesforce', 'Odoo', 'HubSpot', 'Make', 'Zapier'],
-  },
   footer: {
     note: 'Be Partner Labs · Con base en Santiago, Chile · Alcance global',
     rights: '© 2026 Be Partner Labs. La honestidad no es un valor en un slide.',

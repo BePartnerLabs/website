@@ -7,10 +7,27 @@ interface Props {
   class?: string
 }
 const { variant = 'primary', size = 'md', href, type = 'button', class: className = '' } = Astro.props
-const classes = ['bp-btn', variant !== 'primary' ? `bp-btn--${variant}` : '', size !== 'md' ? `bp-btn--${size}` : '', className]
+const classes = ['bp-btn', 'bpl-btn-lift', variant !== 'primary' ? `bp-btn--${variant}` : '', size !== 'md' ? `bp-btn--${size}` : '', className]
   .filter(Boolean).join(' ')
 ---
 {href
   ? <a href={href} class={classes}><slot /></a>
   : <button type={type} class={classes}><slot /></button>
 }
+
+<style is:global>
+  /* Subtle hover lift — layered on top of the DS button's own transition,
+     not a modification of DS source. Skips :active so the DS press-down
+     effect (translateY(1px)) still wins on click. */
+  .bpl-btn-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bp-shadow-md);
+  }
+  .bpl-btn-lift:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bpl-btn-lift:hover { transform: none; }
+  }
+</style>

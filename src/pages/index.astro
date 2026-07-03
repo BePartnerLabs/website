@@ -11,7 +11,6 @@ import SectionProof from '../components/sections/SectionProof.astro'
 import SectionOperatingModel from '../components/sections/SectionOperatingModel.astro'
 import SectionTransparency from '../components/sections/SectionTransparency.astro'
 import SectionFAQ from '../components/sections/SectionFAQ.astro'
-import SectionStack from '../components/sections/SectionStack.astro'
 import SectionFinalCTA from '../components/sections/SectionFinalCTA.astro'
 import SiteFooter from '../components/sections/SiteFooter.astro'
 import { getCollection } from 'astro:content'
@@ -34,7 +33,6 @@ const t = sections.find(s => s.id === 'home')!.data as unknown as Translations
     <SectionOperatingModel t={t} />
     <SectionTransparency t={t} />
     <SectionFAQ t={t} />
-    <SectionStack t={t} />
     <SectionFinalCTA t={t} lang={lang} />
   </main>
   <SiteFooter t={t} lang={lang} />

@@ -17,8 +17,8 @@ const schema = buildServiceSchema(s.items)
     </div>
     <ul class="how-we-work__grid" role="list">
       {s.items.map(item => (
-        <li>
-          <Card>
+        <li class="bpl-animate">
+          <Card interactive>
             <div class="hw-card__name">{item.name}</div>
             <div class="hw-card__dur">{item.dur}</div>
             <p class="hw-card__desc">{item.desc}</p>
@@ -50,6 +50,8 @@ const schema = buildServiceSchema(s.items)
   display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--bp-space-4);
   list-style: none; margin: 0 0 var(--bp-space-10); padding: 0;
 }
+.how-we-work__grid > li:nth-child(2) { animation-delay: 80ms; }
+.how-we-work__grid > li:nth-child(3) { animation-delay: 160ms; }
 /* Progressive enhancement: align name/duration/description rows across cards via subgrid.
    No-op (falls back to independent card heights) in browsers without subgrid support. */
 @supports (grid-template-rows: subgrid) {
