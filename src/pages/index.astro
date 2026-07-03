@@ -5,15 +5,13 @@ import type { Translations } from '../i18n/es'
 import { altHref } from '../i18n/index'
 import SiteHeader from '../components/sections/SiteHeader.astro'
 import SectionHero from '../components/sections/SectionHero.astro'
-import SectionLogos from '../components/sections/SectionLogos.astro'
-import SectionServices from '../components/sections/SectionServices.astro'
-import SectionIntegrations from '../components/sections/SectionIntegrations.astro'
-import SectionAI from '../components/sections/SectionAI.astro'
-// import SectionTestimonial from '../components/sections/SectionTestimonial.astro'
-import SectionPartner from '../components/sections/SectionPartner.astro'
-import SectionProcess from '../components/sections/SectionProcess.astro'
-import SectionFounders from '../components/sections/SectionFounders.astro'
+import SectionNarrative from '../components/sections/SectionNarrative.astro'
+import SectionHowWeWork from '../components/sections/SectionHowWeWork.astro'
+import SectionProof from '../components/sections/SectionProof.astro'
+import SectionOperatingModel from '../components/sections/SectionOperatingModel.astro'
+import SectionTransparency from '../components/sections/SectionTransparency.astro'
 import SectionFAQ from '../components/sections/SectionFAQ.astro'
+import SectionStack from '../components/sections/SectionStack.astro'
 import SectionFinalCTA from '../components/sections/SectionFinalCTA.astro'
 import SiteFooter from '../components/sections/SiteFooter.astro'
 import { getCollection } from 'astro:content'
@@ -29,16 +27,14 @@ const t = sections.find(s => s.id === 'home')!.data as unknown as Translations
 <Layout title={page?.data.title ?? 'Be Partner Labs'} description={page?.data.description} lang={lang}>
   <SiteHeader t={t} lang={lang} altHref={altHref(page?.data.pathToTranslate ?? 'home', lang)} />
   <main id="main-content">
-    <SectionHero t={t}/>
-    <SectionLogos t={t} />
-    <SectionServices t={t} />
-    <SectionAI t={t} />
-    {/* <SectionTestimonial t={t} /> */}
-    <SectionPartner t={t} />
-    <SectionProcess t={t} />
-    <SectionFounders t={t} />
+    <SectionHero t={t} />
+    <SectionNarrative t={t} />
+    <SectionHowWeWork t={t} />
+    <SectionProof t={t} />
+    <SectionOperatingModel t={t} />
+    <SectionTransparency t={t} />
     <SectionFAQ t={t} />
-    <SectionIntegrations t={t} />
+    <SectionStack t={t} />
     <SectionFinalCTA t={t} lang={lang} />
   </main>
   <SiteFooter t={t} lang={lang} />
