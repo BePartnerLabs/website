@@ -4,66 +4,13 @@ import BPLMark from '../ds/BPLMark.astro'
 interface Props { t: Translations; lang: string }
 const { t, lang } = Astro.props
 ---
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <div class="site-footer__brand">
+<footer class="bp-footer">
+  <div class="bp-footer__inner">
+    <div class="bp-footer__brand">
       <BPLMark size={20} />
-      <span class="site-footer__wordmark">BePartner</span>
-      <span class="site-footer__badge">LABS</span>
-      <span class="site-footer__note">{t.footer.note}</span>
+      <span class="bp-footer__logo">BePartner LABS</span>
+      <p class="bp-footer__tagline">{t.footer.note}</p>
     </div>
-    <p class="site-footer__rights">{t.footer.rights}</p>
+    <div class="bp-footer__bottom">{t.footer.rights}</div>
   </div>
 </footer>
-
-<style>
-.site-footer {
-  background: var(--bpl-bg);
-  padding: var(--bpl-space-12) var(--bpl-space-8);
-  border-top: 1px solid var(--bpl-line);
-}
-.site-footer__inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--bpl-space-6);
-}
-.site-footer__brand {
-  display: flex;
-  align-items: center;
-  gap: var(--bpl-space-2);
-}
-.site-footer__wordmark {
-  font: 600 14px/1 var(--bpl-font-sans);
-  letter-spacing: -0.01em;
-  color: var(--bpl-ink);
-}
-.site-footer__badge {
-  font: 600 9px/1 var(--bpl-font-mono);
-  letter-spacing: 0.16em;
-  padding: 2px 5px;
-  background: var(--bpl-mint);
-  color: var(--bpl-mint-ink);
-  border-radius: 3px;
-}
-.site-footer__note {
-  font: 500 11px/1 var(--bpl-font-mono);
-  letter-spacing: 0.08em;
-  color: var(--bpl-ink-3);
-  margin-left: var(--bpl-space-4);
-}
-.site-footer__rights {
-  font: 500 11px/1 var(--bpl-font-mono);
-  letter-spacing: 0.06em;
-  color: var(--bpl-ink-3);
-  margin: 0;
-}
-
-@container page (max-width: 680px) {
-  .site-footer__inner { flex-direction: column; align-items: flex-start; }
-  .site-footer__note { display: none; }
-}
-</style>
