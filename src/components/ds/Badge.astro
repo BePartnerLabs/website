@@ -1,10 +1,10 @@
 ---
 interface Props {
-  tone?: 'neutral' | 'mint' | 'amber' | 'outline'
+  tone?: 'neutral' | 'primary' | 'success' | 'warning' | 'error' | 'info' | 'outline'
   class?: string
 }
 const { tone = 'neutral', class: className = '' } = Astro.props
-const classes = ['bpl-badge', tone !== 'neutral' ? `bpl-badge--${tone}` : '', className]
+const classes = ['bp-badge', tone !== 'neutral' ? `bp-badge--${tone}` : '', className]
   .filter(Boolean).join(' ')
 ---
 <span class={classes}><slot /></span>
