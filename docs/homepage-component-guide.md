@@ -7,8 +7,9 @@ Non-code reference for the section components built during the homepage refactor
 Every section's content sits inside a `<div class="bp-content-grid">` (from `@be-partner-labs/ds`). This one wrapper handles horizontal centering and responsive gutter padding for the whole site — never hand-roll `max-width` + `margin: 0 auto` + `padding: 0 32px` again.
 
 - Direct children of `.bp-content-grid` land in the **content zone** (~1152px max, centered, fluid padding).
-- If a child needs its own internal layout (e.g. a flex row, or a nested grid), put that on a second wrapper *inside* the content-grid child — don't put `display: flex` directly on the `.bp-content-grid` element itself, it needs to stay `display: grid` to work. (See `SectionStack.astro` for the nested pattern.)
-- Only use `margin: 0 0 Npx` shorthand for spacing *below* an element you don't intend to horizontally position — it silently resets `margin-left`/`margin-right` to 0 and will break any left/right alignment trick relying on `margin-inline-start: auto`. Prefer `justify-items` on the grid parent instead of margin tricks for alignment (see below).
+- **Never mix `.bp-content-grid` onto a section's own semantic class** (e.g. `class="bp-content-grid how-we-work__inner"`) — always use a bare `<div class="bp-content-grid">` wrapper with the section's content/animation/alignment classes on a nested child inside it. This isn't optional style preference: `.bp-content-grid` must stay `display: grid` to work, and mixing it with a class that later needs its own `display` (flex, etc.) or other layout property will silently break the grid with no warning. This already happened once (`SectionStack.astro` needed `display: flex` for its row). Every section in this codebase follows the wrap pattern now — match it.
+- For alignment (see below), put `justify-items` on the outer `.bp-content-grid` wrapper (it's a grid-affecting property, safe to combine there), but keep the section's actual content classes on the inner wrapper.
+- Avoid `margin: 0 0 Npx` shorthand if you ever rely on `margin-inline-start: auto` for alignment — the shorthand resets `margin-left`/`margin-right` to 0. Prefer `justify-items` on the grid parent instead of margin tricks entirely.
 
 ## Alignment pattern: left / right / center rhythm
 
@@ -58,10 +59,11 @@ When a card grid needs its internal rows (title / meta / body) to line up across
 
 Browsers without subgrid support simply skip the `@supports` block and fall back to each card's natural (independent) height — no broken layout, just less row alignment. Never ship subgrid without this fallback wrapper.
 
-## Two known pitfalls to avoid repeating
+## Known pitfalls to avoid repeating
 
 1. **`container-type: inline-size` + grid item = can collapse to near-zero width.** Any DS component (like `.bp-card`) that declares `container-type: inline-size` needs an explicit `width` (not just `max-width`) when it's a bare grid item inside `.bp-content-grid` — otherwise it can shrink to a vertical sliver instead of filling its column. Give it `width: 100%; max-width: Npx; margin: 0 auto;`.
 2. **`--bp-primary-fg` is for text *on top of* the primary color**, not a general "accent text on dark background" token. On a custom dark card/band (like the final CTA), use `--bp-primary` (the mint itself) or `--bp-color-text-inverse`, not `-fg`.
+3. **`overflow-x: hidden` on `html`/`body` breaks `animation-timeline: view()` for the whole page.** If you use CSS scroll-driven animations (see `src/styles/animations.css` — `.bpl-animate`, `.bpl-animate--from-left/right`, `.bpl-scale-reveal`), don't reach for `overflow-x: hidden` on an ancestor to fix a transient horizontal-scroll bug caused by a `translate`/`scale` keyframe — it turns that ancestor into a new scroll container, which hijacks which element the `view()` timeline resolves against and can silently disable reveal animations across the *entire* page, not just the offending element. Instead, keep the `from` keyframe's transform small enough that it never visually exceeds the viewport — remember `animation-fill-mode: both` holds that transform *persistently* for any element not yet scrolled into view, not just momentarily during the transition, so the safe margin is tighter than it looks (we settled on 6px for translate, 1.06 for scale, after 32px/1.3 caused a real page-wide horizontal scrollbar).
 
 ## Component tokens, not new CSS
 
