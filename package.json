@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.2.1",
-    "@be-partner-labs/ds": "file:../bpl-ds",
+    "@be-partner-labs/ds": "^1.7.3",
     "astro": "^6.1.9",
     "resend": "^6.12.2"
   },
