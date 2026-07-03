@@ -7,9 +7,7 @@
     {
       "binding": "DB",
       "database_name": "bpl-website",
-      // Placeholder — replace with the real ID printed by
-      // `wrangler d1 create bpl-website` (see docs/d1-setup.md).
-      "database_id": "REPLACE_WITH_DATABASE_ID",
+      "database_id": "bac2c02b-1da5-4291-aff9-88adc5d41874",
       "migrations_dir": "./migrations"
     }
   ]
