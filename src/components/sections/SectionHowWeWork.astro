@@ -9,7 +9,8 @@ const schema = buildServiceSchema(s.items)
 ---
 <section class="how-we-work" id="how-we-work" data-section="how-we-work">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-  <div class="bp-content-grid how-we-work__inner">
+  <div class="bp-content-grid">
+   <div class="how-we-work__inner">
     <div class="how-we-work__head">
       <div class="how-we-work__eyebrow">{s.eyebrow}</div>
       <h2 class="how-we-work__title">{s.title}</h2>
@@ -27,6 +28,7 @@ const schema = buildServiceSchema(s.items)
       ))}
     </ul>
     <p class="how-we-work__subline">{s.subline}</p>
+   </div>
   </div>
 </section>
 

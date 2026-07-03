@@ -30,4 +30,11 @@ const classes = ['bp-btn', 'bpl-btn-lift', variant !== 'primary' ? `bp-btn--${va
   @media (prefers-reduced-motion: reduce) {
     .bpl-btn-lift:hover { transform: none; }
   }
+
+  /* Primary (mint) button text: DS's default --bp-primary-fg computes to a
+     near-black tone that reads as too heavy against the mint background.
+     Use a softer dark-mint tone instead — still high-contrast, less "black". */
+  .bp-btn.bpl-btn-lift:not(.bp-btn--secondary):not(.bp-btn--ghost):not(.bp-btn--danger) {
+    --btn-color: oklch(from var(--bp-primary) 0.32 c h);
+  }
 </style>
