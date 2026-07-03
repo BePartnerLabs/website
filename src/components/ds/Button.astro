@@ -1,13 +1,13 @@
 ---
 interface Props {
-  variant?: 'primary' | 'secondary' | 'mint' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
   href?: string
   type?: 'button' | 'submit' | 'reset'
   class?: string
 }
 const { variant = 'primary', size = 'md', href, type = 'button', class: className = '' } = Astro.props
-const classes = ['bpl-btn', `bpl-btn--${variant}`, size !== 'md' ? `bpl-btn--${size}` : '', className]
+const classes = ['bp-btn', variant !== 'primary' ? `bp-btn--${variant}` : '', size !== 'md' ? `bp-btn--${size}` : '', className]
   .filter(Boolean).join(' ')
 ---
 {href
