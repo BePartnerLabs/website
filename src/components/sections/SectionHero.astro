@@ -1,9 +1,10 @@
 ---
 import type { Translations } from '../../i18n/es'
 import Button from '../ds/Button.astro'
-interface Props { t: Translations }
-const { t } = Astro.props
+interface Props { t: Translations; lang: string }
+const { t, lang } = Astro.props
 const s = t.hero
+const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact?intent=partnership'
 ---
 <section class="hero" data-section="hero">
   <div class="hero__watermark" aria-hidden="true">
@@ -17,7 +18,7 @@ const s = t.hero
     <h1 class="hero__heading" set:html={s.headingHtml} />
     <p class="hero__body">{s.body}</p>
     <div class="hero__ctas">
-      <Button variant="primary" size="lg" href="#contact">{s.ctaPrimary}</Button>
+      <Button variant="primary" size="lg" href={contactHref}>{s.ctaPrimary}</Button>
       <Button variant="secondary" size="lg" href="#how-we-work">{s.ctaSecondary}</Button>
     </div>
   </div>
