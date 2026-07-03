@@ -5,9 +5,11 @@ const { t } = Astro.props
 const s = t.transparency
 ---
 <section class="transparency" id="transparency" data-section="transparency">
-  <div class="bp-content-grid bpl-animate transparency__inner">
+  <div class="bp-content-grid">
+   <div class="bpl-animate transparency__inner">
     <h2 class="transparency__title">{s.title}</h2>
     <p class="transparency__body">{s.body}</p>
+   </div>
   </div>
 </section>
 
@@ -16,7 +18,7 @@ const s = t.transparency
   background: var(--bp-color-bg-subtle);
   padding-block: var(--bp-space-20);
 }
-.transparency__inner :global(> *) { max-width: 620px; }
+.transparency__inner { max-width: 620px; }
 .transparency__title {
   font: 600 var(--bp-text-2xl)/1.2 var(--bp-font-sans);
   letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0 0 var(--bp-space-4);

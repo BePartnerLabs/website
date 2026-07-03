@@ -181,6 +181,14 @@ const twitterHandle = '@BePartnerLabs'
   }
   .bpl-skip-link:focus { top: 16px; }
 
+  /* Dark theme: DS default surfaces read as near-black. Lighten to a clean
+     warm dark gray instead — same relative steps between bg/subtle/elevated. */
+  [data-theme='dark'] {
+    --bp-color-bg: #1c1f19;
+    --bp-color-bg-subtle: #242820;
+    --bp-color-bg-elevated: #2c3127;
+  }
+
   html, body { margin: 0; padding: 0; background: var(--bp-color-bg); color: var(--bp-color-text); font-family: var(--bp-font-sans); -webkit-font-smoothing: antialiased; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

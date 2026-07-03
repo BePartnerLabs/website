@@ -5,19 +5,25 @@ const { t } = Astro.props
 const { problem, hiddenCost, reframe } = t.narrative
 ---
 <section class="narrative" data-section="narrative">
-  <div class="bp-content-grid bpl-animate--from-left narrative__block">
+  <div class="bp-content-grid">
+   <div class="bpl-animate--from-left narrative__block">
     <div class="narrative__eyebrow">{problem.eyebrow}</div>
     <h2 class="narrative__title">{problem.title}</h2>
     <p class="narrative__body">{problem.body}</p>
+   </div>
   </div>
-  <div class="bp-content-grid bpl-animate--from-right narrative__block narrative__block--right">
+  <div class="bp-content-grid narrative__grid--right">
+   <div class="bpl-animate--from-right narrative__block">
     <div class="narrative__eyebrow">{hiddenCost.eyebrow}</div>
     <h2 class="narrative__title">{hiddenCost.title}</h2>
     <p class="narrative__body">{hiddenCost.body}</p>
+   </div>
   </div>
-  <div class="bp-content-grid bpl-animate narrative__block narrative__block--reframe">
+  <div class="bp-content-grid narrative__grid--center">
+   <div class="bpl-animate narrative__block narrative__block--reframe">
     <h2 class="narrative__title">{reframe.title}</h2>
     <p class="narrative__body">{reframe.body}</p>
+   </div>
   </div>
 </section>
 
@@ -29,21 +35,21 @@ const { problem, hiddenCost, reframe } = t.narrative
   flex-direction: column;
   gap: var(--bp-space-24);
 }
-.narrative__block :global(> *) {
+.narrative__block {
   max-width: 680px;
 }
-.narrative__block--right {
+.narrative__grid--right {
   justify-items: end;
 }
-.narrative__block--right :global(> *) {
+.narrative__grid--right .narrative__block {
   text-align: right;
+}
+.narrative__grid--center {
+  justify-items: center;
 }
 .narrative__block--reframe {
   padding-top: var(--bp-space-16);
   border-top: 1px solid var(--bp-color-border);
-  justify-items: center;
-}
-.narrative__block--reframe :global(> *) {
   text-align: center;
 }
 .narrative__eyebrow {
@@ -67,7 +73,7 @@ const { problem, hiddenCost, reframe } = t.narrative
 
 @container page (max-width: 680px) {
   .narrative { padding-block: var(--bp-space-16); gap: var(--bp-space-16); }
-  .narrative__block--right { justify-items: start; }
-  .narrative__block--right :global(> *) { text-align: left; }
+  .narrative__grid--right { justify-items: start; }
+  .narrative__grid--right .narrative__block { text-align: left; }
 }
 </style>

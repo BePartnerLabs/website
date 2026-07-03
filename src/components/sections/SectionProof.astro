@@ -5,10 +5,12 @@ const { t } = Astro.props
 const s = t.proof
 ---
 <section class="proof" id="proof" data-section="proof">
-  <div class="bp-content-grid bpl-animate--from-right proof__inner proof__inner--right">
+  <div class="bp-content-grid proof__grid--right">
+   <div class="bpl-animate--from-right proof__inner">
     <div class="proof__eyebrow">{s.eyebrow}</div>
     <h2 class="proof__title">{s.title}</h2>
     <p class="proof__body">{s.body}</p>
+   </div>
   </div>
 </section>
 
@@ -19,8 +21,8 @@ const s = t.proof
   border-top: 1px solid var(--bp-color-border);
   border-bottom: 1px solid var(--bp-color-border);
 }
-.proof__inner--right { justify-items: end; }
-.proof__inner :global(> *) { max-width: 720px; text-align: right; }
+.proof__grid--right { justify-items: end; }
+.proof__inner { max-width: 720px; text-align: right; }
 .proof__eyebrow {
   font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
   letter-spacing: 0.16em; text-transform: uppercase; color: var(--bp-primary-hover);
@@ -37,7 +39,7 @@ const s = t.proof
 
 @container page (max-width: 680px) {
   .proof { padding-block: var(--bp-space-16); }
-  .proof__inner--right { justify-items: start; }
-  .proof__inner :global(> *) { text-align: left; }
+  .proof__grid--right { justify-items: start; }
+  .proof__inner { text-align: left; }
 }
 </style>
