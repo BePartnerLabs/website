@@ -40,7 +40,15 @@ async function verifyTurnstile(token: string, remoteip: string | null): Promise<
       ...(remoteip ? { remoteip } : {}),
     }),
   })
-  const result = (await res.json()) as { success: boolean }
+  const result = (await res.json()) as { success: boolean; 'error-codes'?: string[] }
+  console.log(
+    '[contact API] Turnstile siteverify result:',
+    JSON.stringify(result),
+    'secretLen:',
+    env.TURNSTILE_SECRET_KEY?.length,
+    'remoteip:',
+    remoteip,
+  )
   return result.success
 }
 
