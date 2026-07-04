@@ -10,6 +10,7 @@ const s = t.contact
 const formId = 'contact-form'
 const errorId = 'contact-form-error'
 const schema = buildContactPageSchema()
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY
 ---
 <section class="contact" aria-labelledby="contact-form-title" data-section="contact">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
@@ -65,6 +66,12 @@ const schema = buildContactPageSchema()
           />
         </div>
 
+        <div
+          class="cf-turnstile"
+          data-sitekey={turnstileSiteKey}
+          data-action="turnstile-spin-v1"
+        ></div>
+
         <div class="contact-form__actions">
           <button
             type="submit"
@@ -73,6 +80,7 @@ const schema = buildContactPageSchema()
             data-err-required={s.errors.required}
             data-err-email={s.errors.emailInvalid}
             data-err-server={s.errors.server}
+            data-err-turnstile={s.errors.turnstile ?? s.errors.server}
           >
             <span class="cf-btn-text">{s.button}</span>
             <span class="cf-btn-loading" aria-hidden="true" style="display:none">{s.sending}</span>
@@ -98,6 +106,8 @@ const schema = buildContactPageSchema()
    </div>
   </div>
 </section>
+
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <style>
 .contact {
@@ -281,13 +291,20 @@ const schema = buildContactPageSchema()
 
     if (hasError) return;
 
+    const turnstileToken = (form.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value;
+    if (!turnstileToken) {
+      errorMsg.textContent = submitBtn?.dataset.errTurnstile ?? t.errors.server;
+      errorEl.style.display = 'block';
+      return;
+    }
+
     setLoading(true);
 
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, company, message, intent: intentVal }),
+        body: JSON.stringify({ name, email, company, message, intent: intentVal, turnstileToken }),
       });
 
       const data = await res.json() as { success: boolean; error?: string };

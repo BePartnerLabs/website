@@ -1,4 +1,4 @@
-import type { Translations } from './es';
+import type { Translations } from './es'
 
 export const en: Translations = {
   nav: {
@@ -34,13 +34,27 @@ export const en: Translations = {
   howWeWork: {
     eyebrow: 'How we work',
     title: 'A senior team, embedded in focused sprints.',
-    intro: "We don't sell hours or bundle retainers. Each sprint has a defined scope and a result you can evaluate on its own.",
+    intro:
+      "We don't sell hours or bundle retainers. Each sprint has a defined scope and a result you can evaluate on its own.",
     items: [
-      { name: 'Discovery Sprint', dur: '2 weeks · fixed scope', desc: "Segmentation, journeys, KPI baseline, prioritized backlog. Enough to know exactly what's needed next." },
-      { name: 'Web Performance Partnership', dur: '6–12 week sprints', desc: 'Embedded work on conversion, lead generation, and organic growth, with shared ownership of the result.' },
-      { name: 'Growth Partnership', dur: 'Ongoing · shared upside', desc: 'We keep going only as long as the work keeps paying off — for you first.' },
+      {
+        name: 'Discovery Sprint',
+        dur: '2 weeks · fixed scope',
+        desc: "Segmentation, journeys, KPI baseline, prioritized backlog. Enough to know exactly what's needed next.",
+      },
+      {
+        name: 'Web Performance Partnership',
+        dur: '6–12 week sprints',
+        desc: 'Embedded work on conversion, lead generation, and organic growth, with shared ownership of the result.',
+      },
+      {
+        name: 'Growth Partnership',
+        dur: 'Ongoing · shared upside',
+        desc: 'We keep going only as long as the work keeps paying off — for you first.',
+      },
     ],
-    subline: 'Stack audits, segment SEO, and KPI dashboards are available as focused add-ons inside any sprint, not separate sales pitches.',
+    subline:
+      'Stack audits, segment SEO, and KPI dashboards are available as focused add-ons inside any sprint, not separate sales pitches.',
   },
   proof: {
     eyebrow: 'Who we work with',
@@ -51,7 +65,8 @@ export const en: Translations = {
     eyebrow: 'Operating model',
     title: 'Senior by design. Embedded by default.',
     body: 'Every engagement is led directly by the people shaping the work. No account-manager layers, no unnecessary handoffs, and no separation between strategic decisions and execution.',
-    supportLine: 'A senior team across strategy, design, and technical delivery — working closely with you each sprint, with clear ownership, visible progress, and shared accountability for the result.',
+    supportLine:
+      'A senior team across strategy, design, and technical delivery — working closely with you each sprint, with clear ownership, visible progress, and shared accountability for the result.',
   },
   transparency: {
     title: 'No black boxes.',
@@ -60,12 +75,30 @@ export const en: Translations = {
   faq: {
     eyebrow: 'Frequently asked questions',
     items: [
-      { q: 'Do I need an agency or a partner like you?', a: "It depends on how well-defined the problem is. If you already know exactly what to build, an agency with more hands might be faster. If you're not sure where the leak is — conversion, traffic, retention — a 2-week Discovery Sprint shows you, with no further commitment." },
-      { q: 'How is this different from an agency retainer?', a: 'We charge for results, not hours. Each engagement has a defined scope, a measurable success metric, and artifacts with independent value. You can stop after any sprint with everything documented and approved.' },
-      { q: "What does 'shared upside' mean in practice?", a: 'In Growth Partnerships, part of our compensation is tied to the committed metric. We grow when you grow. We have the same skin in the game as your internal team.' },
-      { q: 'Do we need to use specific tools?', a: 'No. We map your current stack and improve it. If migration is needed we build a roadmap, but introducing new complexity is the last resort, not the first.' },
-      { q: 'How quickly can we start?', a: 'A Discovery Sprint starts within 2 weeks of signing. A Web Performance sprint in 1 week, depending on scope.' },
-      { q: "What if we don't need a sprint?", a: "We'll tell you. Honesty is an operating principle, not a value on a slide. A 30-minute call is enough to know if we're a fit." },
+      {
+        q: 'Do I need an agency or a partner like you?',
+        a: "It depends on how well-defined the problem is. If you already know exactly what to build, an agency with more hands might be faster. If you're not sure where the leak is — conversion, traffic, retention — a 2-week Discovery Sprint shows you, with no further commitment.",
+      },
+      {
+        q: 'How is this different from an agency retainer?',
+        a: 'We charge for results, not hours. Each engagement has a defined scope, a measurable success metric, and artifacts with independent value. You can stop after any sprint with everything documented and approved.',
+      },
+      {
+        q: "What does 'shared upside' mean in practice?",
+        a: 'In Growth Partnerships, part of our compensation is tied to the committed metric. We grow when you grow. We have the same skin in the game as your internal team.',
+      },
+      {
+        q: 'Do we need to use specific tools?',
+        a: 'No. We map your current stack and improve it. If migration is needed we build a roadmap, but introducing new complexity is the last resort, not the first.',
+      },
+      {
+        q: 'How quickly can we start?',
+        a: 'A Discovery Sprint starts within 2 weeks of signing. A Web Performance sprint in 1 week, depending on scope.',
+      },
+      {
+        q: "What if we don't need a sprint?",
+        a: "We'll tell you. Honesty is an operating principle, not a value on a slide. A 30-minute call is enough to know if we're a fit.",
+      },
     ],
   },
   finalCta: {
@@ -110,6 +143,7 @@ export const en: Translations = {
       required: 'This field is required.',
       emailInvalid: 'Please enter a valid email.',
       server: 'Something went wrong. Please try again later.',
+      turnstile: 'Security check failed. Please reload the page and try again.',
     },
   },
-};
+}
