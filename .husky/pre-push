@@ -1,0 +1,25 @@
+branch=$(git branch --show-current)
+
+# Branch name: allow main/master, or kebab-case optionally prefixed with a
+# conventional-commit type (feat/, fix/, chore/, etc). Doesn't require the
+# type prefix — plain kebab-case (e.g. homepage-refactor) stays valid too,
+# just enforces "no spaces, no uppercase, no weird characters".
+if ! echo "$branch" | grep -qE '^(main|master)$|^([a-z]+\/)?[a-z0-9]+(-[a-z0-9]+)*$'; then
+  echo "❌ Branch name '$branch' isn't valid."
+  echo "   Use kebab-case, optionally prefixed with a type: feat/x, fix/x, chore/x, etc."
+  exit 1
+fi
+
+# Pending Drizzle migration check: fail the push if src/db/schema.ts changed
+# without a matching generated migration in migrations/ (same check as
+# .github/workflows/drizzle-check.yml, run here too so it's caught before
+# the push instead of after opening a PR).
+pnpm exec drizzle-kit generate >/dev/null 2>&1
+if [ -n "$(git status --porcelain -- migrations/)" ]; then
+  echo "❌ src/db/schema.ts changed but migrations/ doesn't match."
+  echo "   Run 'pnpm exec drizzle-kit generate' and commit the result."
+  git status --porcelain -- migrations/
+  git checkout -- migrations/ 2>/dev/null
+  git clean -fd -- migrations/ 2>/dev/null
+  exit 1
+fi

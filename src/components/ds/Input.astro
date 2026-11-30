@@ -13,15 +13,15 @@ interface Props {
 const { label, hint, placeholder, value, name, type = 'text', id, required = false, class: className = '' } = Astro.props
 const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined)
 ---
-<div class={`bpl-input-wrap ${className}`}>
+<div class={`bp-field ${className}`}>
   {label && (
-    <label class="bpl-input-label" for={inputId}>
+    <label class="bp-field__label" for={inputId}>
       {label}
-      {required && <span class="bpl-input-required" aria-hidden="true"> *</span>}
+      {required && <span aria-hidden="true"> *</span>}
     </label>
   )}
   <input
-    class="bpl-input"
+    class="bp-input"
     id={inputId}
     name={name}
     type={type}
@@ -29,5 +29,5 @@ const inputId = id ?? (label ? label.toLowerCase().replace(/\s+/g, '-') : undefi
     value={value}
     required={required}
   />
-  {hint && <span class="bpl-input-hint">{hint}</span>}
+  {hint && <span class="bp-field__hint">{hint}</span>}
 </div>

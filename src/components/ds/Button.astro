@@ -1,16 +1,40 @@
 ---
 interface Props {
-  variant?: 'primary' | 'secondary' | 'mint' | 'ghost'
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger'
   size?: 'sm' | 'md' | 'lg'
   href?: string
   type?: 'button' | 'submit' | 'reset'
   class?: string
 }
 const { variant = 'primary', size = 'md', href, type = 'button', class: className = '' } = Astro.props
-const classes = ['bpl-btn', `bpl-btn--${variant}`, size !== 'md' ? `bpl-btn--${size}` : '', className]
+const classes = ['bp-btn', 'bpl-btn-lift', variant !== 'primary' ? `bp-btn--${variant}` : '', size !== 'md' ? `bp-btn--${size}` : '', className]
   .filter(Boolean).join(' ')
 ---
 {href
   ? <a href={href} class={classes}><slot /></a>
   : <button type={type} class={classes}><slot /></button>
 }
+
+<style is:global>
+  /* Subtle hover lift — layered on top of the DS button's own transition,
+     not a modification of DS source. Skips :active so the DS press-down
+     effect (translateY(1px)) still wins on click. */
+  .bpl-btn-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--bp-shadow-md);
+  }
+  .bpl-btn-lift:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bpl-btn-lift:hover { transform: none; }
+  }
+
+  /* Primary (mint) button text: DS's default --bp-primary-fg computes to a
+     near-black tone that reads as too heavy against the mint background.
+     Use a softer dark-mint tone instead — still high-contrast, less "black". */
+  .bp-btn.bpl-btn-lift:not(.bp-btn--secondary):not(.bp-btn--ghost):not(.bp-btn--danger) {
+    --btn-color: oklch(from var(--bp-primary) 0.32 c h);
+  }
+</style>

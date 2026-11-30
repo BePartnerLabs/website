@@ -1,108 +1,115 @@
-import type { APIRoute } from 'astro';
-import { Resend } from 'resend';
+import { env } from 'cloudflare:workers'
+import type { APIRoute } from 'astro'
+import { getDb } from '../../db/client'
+import { contactSubmissions } from '../../db/schema'
 
-const TO_EMAIL = 'info@bepartnerlabs.com';
-const FROM_EMAIL = 'Be Partner Labs <onboarding@resend.dev>';
-
-const VALID_INTENTS = ['discovery', 'partnership', 'general'];
-
-const INTENT_LABELS: Record<string, string> = {
-  discovery: 'Discovery Sprint',
-  partnership: 'Partnership',
-  general: 'General',
-};
+const VALID_INTENTS = ['discovery', 'partnership', 'general']
 
 interface ContactPayload {
-  name: string;
-  email: string;
-  company?: string;
-  message: string;
-  intent: string;
+  name: string
+  email: string
+  company?: string
+  message: string
+  intent: string
+  turnstileToken: string
 }
 
 function validatePayload(body: unknown): body is ContactPayload {
-  if (typeof body !== 'object' || body === null) return false;
-  const b = body as Record<string, unknown>;
+  if (typeof body !== 'object' || body === null) return false
+  const b = body as Record<string, unknown>
   return (
-    typeof b.name === 'string' && b.name.trim().length > 0 &&
-    typeof b.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) &&
-    typeof b.message === 'string' && b.message.trim().length > 0 &&
-    typeof b.intent === 'string'
-  );
+    typeof b.name === 'string' &&
+    b.name.trim().length > 0 &&
+    typeof b.email === 'string' &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) &&
+    typeof b.message === 'string' &&
+    b.message.trim().length > 0 &&
+    typeof b.intent === 'string' &&
+    typeof b.turnstileToken === 'string' &&
+    b.turnstileToken.length > 0
+  )
+}
+
+async function verifyTurnstile(token: string, remoteip: string | null): Promise<boolean> {
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      secret: env.TURNSTILE_SECRET_KEY,
+      response: token,
+      ...(remoteip ? { remoteip } : {}),
+    }),
+  })
+  const result = (await res.json()) as { success: boolean; 'error-codes'?: string[] }
+  console.log(
+    '[contact API] Turnstile siteverify result:',
+    JSON.stringify(result),
+    'secretLen:',
+    env.TURNSTILE_SECRET_KEY?.length,
+    'remoteip:',
+    remoteip,
+  )
+  return result.success
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  // Parse JSON body
-  let body: unknown;
+  let body: unknown
   try {
-    body = await request.json();
+    body = await request.json()
   } catch {
-    return new Response(
-      JSON.stringify({ success: false, error: 'Invalid JSON body.' }),
-      { status: 400, headers: { 'Content-Type': 'application/json' } }
-    );
+    return new Response(JSON.stringify({ success: false, error: 'Invalid JSON body.' }), {
+      status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    })
   }
 
   if (!validatePayload(body)) {
     return new Response(
-      JSON.stringify({ success: false, error: 'Missing or invalid required fields.', missing: ['name', 'email', 'message'] }),
-      { status: 400, headers: { 'Content-Type': 'application/json' } }
-    );
+      JSON.stringify({
+        success: false,
+        error: 'Missing or invalid required fields.',
+        missing: ['name', 'email', 'message'],
+      }),
+      { status: 400, headers: { 'Content-Type': 'application/json' } },
+    )
   }
 
-  const { name, email, company, message, intent } = body;
-  const intentLabel = INTENT_LABELS[intent] ?? intent;
-  const safeIntent = VALID_INTENTS.includes(intent) ? intent : 'general';
+  const { name, email, company, message, intent, turnstileToken } = body
+  const safeIntent = VALID_INTENTS.includes(intent) ? intent : 'general'
 
-  const apiKey = import.meta.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('[contact API] RESEND_API_KEY is not set');
+  const turnstileOk = await verifyTurnstile(turnstileToken, request.headers.get('CF-Connecting-IP'))
+  if (!turnstileOk) {
     return new Response(
-      JSON.stringify({ success: false, error: 'Service temporarily unavailable. Please try again later.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+      JSON.stringify({
+        success: false,
+        error: 'Security check failed. Please reload the page and try again.',
+      }),
+      { status: 400, headers: { 'Content-Type': 'application/json' } },
+    )
   }
-
-  const resend = new Resend(apiKey);
-
-  const emailHtml = `
-    <h2>New Contact Request</h2>
-    <p><strong>Intent:</strong> ${intentLabel}</p>
-    <hr/>
-    <p><strong>Name:</strong> ${name}</p>
-    <p><strong>Email:</strong> ${email}</p>
-    ${company ? `<p><strong>Company:</strong> ${company}</p>` : ''}
-    <hr/>
-    <p><strong>Message:</strong></p>
-    <p>${message.replace(/\n/g, '<br/>')}</p>
-  `;
 
   try {
-    const { error } = await resend.emails.send({
-      from: FROM_EMAIL,
-      to: TO_EMAIL,
-      subject: `[BePartnerLabs] Contact — ${intentLabel} from ${name}`,
-      html: emailHtml,
-      replyTo: email,
-    });
+    const db = getDb(env.DB)
+    await db.insert(contactSubmissions).values({
+      name,
+      email,
+      company: company || null,
+      message,
+      intent: safeIntent,
+    })
 
-    if (error) {
-      console.error('[contact API] Resend error:', error);
-      return new Response(
-        JSON.stringify({ success: false, error: 'Failed to send message. Please try again later.' }),
-        { status: 500, headers: { 'Content-Type': 'application/json' } }
-      );
-    }
-
-    return new Response(
-      JSON.stringify({ success: true }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
-    );
+    return new Response(JSON.stringify({ success: true }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    })
   } catch (err) {
-    console.error('[contact API] Unexpected error:', err);
+    console.error('[contact API] D1 insert failed:', err)
     return new Response(
-      JSON.stringify({ success: false, error: 'Service temporarily unavailable. Please try again later.' }),
-      { status: 500, headers: { 'Content-Type': 'application/json' } }
-    );
+      JSON.stringify({
+        success: false,
+        error: 'Service temporarily unavailable. Please try again later.',
+      }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } },
+    )
   }
-};
+}
