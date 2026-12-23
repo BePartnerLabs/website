@@ -5,7 +5,7 @@ export function buildServiceSchema(services: Array<{ name: string; desc: string;
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Be Partner Labs',
-    description: services.map(s => `${s.name}: ${s.desc}`).join(' | '),
+    description: services.map((s) => `${s.name}: ${s.desc}`).join(' | '),
     provider: {
       '@type': 'Organization',
       name: 'Be Partner Labs',
@@ -15,7 +15,7 @@ export function buildServiceSchema(services: Array<{ name: string; desc: string;
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Services',
-      itemListElement: services.map((s, i) => ({
+      itemListElement: services.map((s) => ({
         '@type': 'Offer',
         itemOffered: {
           '@type': 'Service',
@@ -32,7 +32,7 @@ export function buildFAQPageSchema(faqItems: Array<{ q: string; a: string }>) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqItems.map(item => ({
+    mainEntity: faqItems.map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: {

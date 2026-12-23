@@ -1,6 +1,6 @@
-import { describe, it, expect } from 'vitest'
 import { env } from 'cloudflare:test'
 import { eq } from 'drizzle-orm'
+import { describe, expect, it } from 'vitest'
 import { getDb } from './client'
 import { contactSubmissions } from './schema'
 
