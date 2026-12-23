@@ -1,7 +1,7 @@
 import type { NewContactSubmission } from '../db/schema'
 
 // Must be a verified destination address in Cloudflare Email Service.
-export const NOTIFY_TO = 'hola@bepartnerlabs.com'
+export const NOTIFY_TO = 'hello@bepartnerlabs.com'
 const NOTIFY_FROM = { name: 'Web Be Partner Labs', email: 'web@bepartnerlabs.com' }
 
 type Submission = Pick<NewContactSubmission, 'name' | 'email' | 'company' | 'message' | 'intent'>
