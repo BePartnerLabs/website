@@ -1,6 +1,6 @@
 # D1 setup for contact form storage
 
-Contact form submissions are stored in a Cloudflare D1 database (`contact_submissions` table) via Drizzle ORM. Each submission also sends a notification to `hello@bepartnerlabs.com` through Cloudflare Email Service (`src/notifications/contact.ts`); if that email fails, the submission stays in D1. Read submissions via `wrangler d1 execute` or the Cloudflare dashboard's D1 browser.
+Contact form submissions are stored in a Cloudflare D1 database (`contact_submissions` table) via Drizzle ORM. Each submission also sends a notification to `hola@bepartnerlabs.com` through Cloudflare Email Service (`src/notifications/contact.ts`); if that email fails, the submission stays in D1. Read submissions via `wrangler d1 execute` or the Cloudflare dashboard's D1 browser.
 
 ## Status (already done)
 
