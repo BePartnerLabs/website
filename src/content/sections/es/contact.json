@@ -25,7 +25,8 @@
     "errors": {
       "required": "Este campo es obligatorio.",
       "emailInvalid": "Ingresa un correo válido.",
-      "server": "Algo salió mal. Intenta de nuevo más tarde."
+      "server": "Algo salió mal. Intenta de nuevo más tarde.",
+      "turnstile": "Verificación de seguridad fallida. Recarga la página e intenta de nuevo."
     }
   },
   "footer": {

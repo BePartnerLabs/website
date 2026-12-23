@@ -30,7 +30,9 @@ function validatePayload(body: unknown): body is ContactPayload {
   )
 }
 
-async function verifyTurnstile(token: string, remoteip: string | null): Promise<boolean> {
+type TurnstileResult = 'ok' | 'rejected' | 'misconfigured'
+
+async function verifyTurnstile(token: string, remoteip: string | null): Promise<TurnstileResult> {
   const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -41,15 +43,12 @@ async function verifyTurnstile(token: string, remoteip: string | null): Promise<
     }),
   })
   const result = (await res.json()) as { success: boolean; 'error-codes'?: string[] }
-  console.log(
-    '[contact API] Turnstile siteverify result:',
-    JSON.stringify(result),
-    'secretLen:',
-    env.TURNSTILE_SECRET_KEY?.length,
-    'remoteip:',
-    remoteip,
-  )
-  return result.success
+  if (result.success) return 'ok'
+
+  const codes = result['error-codes'] ?? []
+  console.warn('[contact API] Turnstile verification failed:', codes.join(', '))
+  // A bad secret is our fault, not the visitor's: don't tell them to retry.
+  return codes.some((code) => code.endsWith('-input-secret')) ? 'misconfigured' : 'rejected'
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -77,11 +76,22 @@ export const POST: APIRoute = async ({ request }) => {
   const { name, email, company, message, intent, turnstileToken } = body
   const safeIntent = VALID_INTENTS.includes(intent) ? intent : 'general'
 
-  const turnstileOk = await verifyTurnstile(turnstileToken, request.headers.get('CF-Connecting-IP'))
-  if (!turnstileOk) {
+  const turnstile = await verifyTurnstile(turnstileToken, request.headers.get('CF-Connecting-IP'))
+  if (turnstile === 'misconfigured') {
     return new Response(
       JSON.stringify({
         success: false,
+        code: 'server',
+        error: 'Service temporarily unavailable. Please try again later.',
+      }),
+      { status: 500, headers: { 'Content-Type': 'application/json' } },
+    )
+  }
+  if (turnstile === 'rejected') {
+    return new Response(
+      JSON.stringify({
+        success: false,
+        code: 'turnstile',
         error: 'Security check failed. Please reload the page and try again.',
       }),
       { status: 400, headers: { 'Content-Type': 'application/json' } },

@@ -242,6 +242,11 @@ const schema = buildContactPageSchema()
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   }
 
+  // Tokens are single-use: after a failed submit the widget must issue a new one.
+  function resetTurnstile() {
+    (window as Window & { turnstile?: { reset: () => void } }).turnstile?.reset();
+  }
+
   function setLoading(loading: boolean) {
     if (!submitBtn) return;
     submitBtn.disabled = loading;
@@ -307,18 +312,22 @@ const schema = buildContactPageSchema()
         body: JSON.stringify({ name, email, company, message, intent: intentVal, turnstileToken }),
       });
 
-      const data = await res.json() as { success: boolean; error?: string };
+      const data = await res.json() as { success: boolean; code?: string };
 
       if (res.ok && data.success) {
         form.style.display = 'none';
         successEl.style.display = 'flex';
       } else {
-        errorMsg.textContent = data.error ?? t.errors.server;
+        errorMsg.textContent = data.code === 'turnstile'
+          ? submitBtn?.dataset.errTurnstile ?? t.errors.server
+          : t.errors.server;
         errorEl.style.display = 'block';
+        resetTurnstile();
       }
     } catch {
       errorMsg.textContent = t.errors.server;
       errorEl.style.display = 'block';
+      resetTurnstile();
     } finally {
       setLoading(false);
     }
