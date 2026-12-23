@@ -2,11 +2,11 @@
   "items": [
     { "key": "services",     "label": "Services",    "href": "#how-we-work" },
     { "key": "about",        "label": "About",        "href": "#operating-model" },
-    { "key": "partnership",  "label": "Partnership",  "href": "#transparency" },
+    { "key": "partnership",  "label": "Transparency",  "href": "#transparency" },
     { "key": "faq",          "label": "FAQ",          "href": "#faq" }
   ],
   "cta": {
-    "label": "Book a discovery →",
+    "label": "Book a call →",
     "href": "/en/contact?intent=general"
   }
 }

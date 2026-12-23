@@ -1,7 +1,7 @@
 ---
-title: Be Partner Labs — Web performance partnerships
-description: Web sprints · Partner model · Shared upside. We turn your web presence into a business engine.
+title: Be Partner Labs — Your website, sales and operations, connected
+description: Websites that generate leads and CRM on Odoo, connected and in your own accounts. Senior team, fixed price per deliverable.
 pathToTranslate: home
 ---
 
-We are Be Partner Labs. We work with companies that want real results, not promises.
+We are Be Partner Labs. We connect website, sales and operations for companies with a physical product.

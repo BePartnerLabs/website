@@ -1,68 +1,68 @@
 {
   "hero": {
-    "eyebrow": "Web partnership · Senior-led",
-    "headingHtml": "We turn your website into <strong>commercial infrastructure.</strong>",
-    "body": "Most B2B sites look fine and still fail to generate pipeline. We fix that with focused sprints, direct senior involvement, and full visibility into the work — no account managers, no unnecessary retainers.",
-    "ctaPrimary": "Book a website growth review",
+    "eyebrow": "Website, sales and operations · Senior team",
+    "headingHtml": "We connect your website, your sales and <strong>your operations.</strong>",
+    "body": "We build systems that carry every lead from your website to your sales team, with no spreadsheets or manual steps in between. Fixed price per deliverable, direct access to the people doing the work, and everything in your own accounts.",
+    "ctaPrimary": "Book a call",
     "ctaSecondary": "How we work"
   },
   "narrative": {
     "problem": {
       "eyebrow": "The problem",
-      "title": "A website that looks fine can still be losing you business.",
-      "body": "Traffic arrives, forms get filled, and still the pipeline stays thin. The site isn't broken — it's just not built to qualify, convert, or support a sales process. That gap is invisible until someone tries to grow through it."
+      "title": "Your website, sales and operations don't talk to each other.",
+      "body": "A lead comes in, someone copies it into a spreadsheet, someone else assigns it by email, and nobody knows which campaign it came from. Each tool works on its own; what gets lost is lost between them."
     },
     "hiddenCost": {
       "eyebrow": "The hidden cost",
-      "title": "Weak positioning becomes everyone's problem.",
-      "body": "Unclear messaging pushes qualification work onto your sales team. Fragmented systems mean manual follow-up. A generic site means every lead has to be sold from scratch, in a call, by a person — instead of by the site itself."
+      "title": "Your team pays for what isn't connected.",
+      "body": "Manual follow-up, duplicate data and slow replies. And when you want to know which spend brought in sales, there's no way to answer."
     },
     "reframe": {
-      "title": "A website isn't a brochure. It's commercial infrastructure.",
-      "body": "Treated as infrastructure, a website does real work: it qualifies leads before they reach sales, clarifies positioning before someone asks, and adapts as the business does. That's a different project than a redesign."
+      "title": "One path, from first click to sale.",
+      "body": "The website captures and qualifies, the CRM assigns and records, and operations gets what it needs. We start with the stretch that's costing you most and connect the rest when it makes sense."
     }
   },
   "howWeWork": {
     "eyebrow": "How we work",
-    "title": "A senior team, embedded in focused sprints.",
-    "intro": "We don't sell hours or bundle retainers. Each sprint has a defined scope and a result you can evaluate on its own.",
+    "title": "Three ways to work together, with clear pricing in each.",
+    "intro": "Every deliverable has its scope, price and timeline agreed before we start. You approve each one separately and decide whether we continue.",
     "items": [
-      { "name": "Discovery Sprint", "dur": "2 weeks · fixed scope", "desc": "Segmentation, journeys, KPI baseline, prioritized backlog. Enough to know exactly what's needed next." },
-      { "name": "Web Performance Partnership", "dur": "6–12 week sprints", "desc": "Embedded work on conversion, lead generation, and organic growth, with shared ownership of the result." },
-      { "name": "Growth Partnership", "dur": "Ongoing · shared upside", "desc": "We keep going only as long as the work keeps paying off — for you first." }
+      { "name": "Diagnostic", "dur": "2 weeks · fixed price", "desc": "We look at how a lead arrives, gets handled and closes today. You leave with a process map, a KPI baseline and a prioritized plan, whether or not we keep working together." },
+      { "name": "Implementation", "dur": "Fixed price per deliverable", "desc": "A website that generates and qualifies leads, a CRM and operations on Odoo, or both connected. Live, documented and with your team trained." },
+      { "name": "Evolution", "dur": "Monthly plan · agreed scope", "desc": "Support, improvements and measurement after launch, with a clear monthly cap. We review with you what's worth continuing." }
     ],
-    "subline": "Stack audits, segment SEO, and KPI dashboards are available as focused add-ons inside any sprint, not separate sales pitches."
+    "subline": "SEO, analytics, automation and integrations with your current tools are added as deliverables when you need them."
   },
   "proof": {
     "eyebrow": "Who we work with",
-    "title": "Companies that have outgrown a brochure website.",
-    "body": "We're currently in an embedded partnership with Amerikiosks, a retail kiosk business, rebuilding their web presence to support a more complex sales and positioning need than their previous site could carry. That's the kind of company this model is built for: real operational complexity, a sales team that needs the site to do more of the qualifying work, and no patience for agency theater."
+    "title": "Companies with a physical product and a real operation behind it.",
+    "body": "We work with Amerikiosks, a retail kiosk business, on a website that has to speak to brands and venue operators at the same time. That's where this model works best: consultative sales, distinct audiences and a team that can't spend its day qualifying leads by hand."
   },
   "operatingModel": {
     "eyebrow": "Operating model",
-    "title": "Senior by design. Embedded by default.",
-    "body": "Every engagement is led directly by the people shaping the work. No account-manager layers, no unnecessary handoffs, and no separation between strategic decisions and execution.",
-    "supportLine": "A senior team across strategy, design, and technical delivery — working closely with you each sprint, with clear ownership, visible progress, and shared accountability for the result."
+    "title": "You talk to the people doing the work.",
+    "body": "We're a senior team across technology, design and operations. The people who shape the plan with you also lead the build, with no layers of account managers in between.",
+    "supportLine": "We work in short stages, with clear owners and progress you can check at any time."
   },
   "transparency": {
     "title": "No black boxes.",
-    "body": "You see the backlog, the milestones, and the dashboard from day one. If a sprint isn't working, we say so before you have to ask — even when continuing would pay us more."
+    "body": "You see the plan, the progress and what's pending from day one. The system runs in your accounts and is documented, so you can carry on without us. And if something isn't working, we tell you before you have to ask."
   },
   "faq": {
     "eyebrow": "Frequently asked questions",
     "items": [
-      { "q": "Do I need an agency or a partner like you?", "a": "It depends on how well-defined the problem is. If you already know exactly what to build, an agency with more hands might be faster. If you're not sure where the leak is — conversion, traffic, retention — a 2-week Discovery Sprint shows you, with no further commitment." },
-      { "q": "How is this different from an agency retainer?", "a": "We charge for results, not hours. Each engagement has a defined scope, a measurable success metric, and artifacts with independent value. You can stop after any sprint with everything documented and approved." },
-      { "q": "What does 'shared upside' mean in practice?", "a": "In Growth Partnerships, part of our compensation is tied to the committed metric. We grow when you grow. We have the same skin in the game as your internal team." },
-      { "q": "Do we need to use specific tools?", "a": "No. We map your current stack and improve it. If migration is needed we build a roadmap, but introducing new complexity is the last resort, not the first." },
-      { "q": "How quickly can we start?", "a": "A Discovery Sprint starts within 2 weeks of signing. A Web Performance sprint in 1 week, depending on scope." },
-      { "q": "What if we don't need a sprint?", "a": "We'll tell you. Honesty is an operating principle, not a value on a slide. A 30-minute call is enough to know if we're a fit." }
+      { "q": "Do I need an agency or a partner like you?", "a": "It depends on how well defined the problem is. If you already know exactly what to build, an agency with more hands may be faster. If you're not sure where leads are getting lost, a 2-week Diagnostic shows you, with no commitment to continue." },
+      { "q": "How do you charge?", "a": "A fixed price per deliverable, agreed before we start. We don't bill by the hour. Ongoing support is a monthly plan with a defined scope, and if something changes along the way we quote the change before doing it." },
+      { "q": "Can part of the fee be tied to results?", "a": "In some cases, yes. It works on top of a base price, when there's a reliable baseline and a metric we can measure together. It doesn't replace the price of the work." },
+      { "q": "Do we have to change our tools?", "a": "Not necessarily. We start with what you already use and connect it. If migrating makes sense, we show you the plan and the cost first. For CRM and operations we usually work with Odoo Community, which has no per-user license fee." },
+      { "q": "How quickly can we start?", "a": "A Diagnostic starts within 2 weeks of signing. We set the date for an implementation once the plan is ready, so we commit to timelines we can keep." },
+      { "q": "What if we don't need you?", "a": "We'll tell you. A 30-minute call is enough to know whether we can help or another route suits you better." }
     ]
   },
   "finalCta": {
     "eyebrow": "Honesty as an operating principle",
     "title": "If <strong>you don't need us</strong>, we'll tell you.",
-    "sub": "A 30-minute website growth review — what's working, what's costing you leads, and whether a sprint is worth it. No pitch deck.",
+    "sub": "A 30-minute call to see where you're losing sales and whether we can help. No pitch deck.",
     "button": "Book the call →"
   },
   "footer": {
