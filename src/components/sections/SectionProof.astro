@@ -1,0 +1,45 @@
+---
+import type { Translations } from '../../i18n/es'
+interface Props { t: Translations }
+const { t } = Astro.props
+const s = t.proof
+---
+<section class="proof" id="proof" data-section="proof">
+  <div class="bp-content-grid proof__grid--right">
+   <div class="bpl-animate--from-right proof__inner">
+    <div class="proof__eyebrow">{s.eyebrow}</div>
+    <h2 class="proof__title">{s.title}</h2>
+    <p class="proof__body">{s.body}</p>
+   </div>
+  </div>
+</section>
+
+<style>
+.proof {
+  background: var(--bp-color-bg-subtle);
+  padding-block: var(--bp-space-24);
+  border-top: 1px solid var(--bp-color-border);
+  border-bottom: 1px solid var(--bp-color-border);
+}
+.proof__grid--right { justify-items: end; }
+.proof__inner { max-width: 720px; text-align: right; }
+.proof__eyebrow {
+  font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--bp-primary-hover);
+  margin-bottom: var(--bp-space-4);
+}
+.proof__title {
+  font: 600 var(--bp-text-2xl)/1.2 var(--bp-font-sans);
+  letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0 0 var(--bp-space-4);
+}
+.proof__body {
+  font: 400 var(--bp-text-lg)/1.6 var(--bp-font-sans);
+  color: var(--bp-color-text-muted); margin: 0;
+}
+
+@container page (max-width: 680px) {
+  .proof { padding-block: var(--bp-space-16); }
+  .proof__grid--right { justify-items: start; }
+  .proof__inner { text-align: left; }
+}
+</style>

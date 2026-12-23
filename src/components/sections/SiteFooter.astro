@@ -5,7 +5,8 @@ interface Props { t: Translations; lang: string }
 const { t, lang } = Astro.props
 ---
 <footer class="site-footer">
-  <div class="site-footer__inner">
+  <div class="bp-content-grid">
+   <div class="site-footer__inner">
     <div class="site-footer__brand">
       <BPLMark size={20} />
       <span class="site-footer__wordmark">BePartner</span>
@@ -13,52 +14,54 @@ const { t, lang } = Astro.props
       <span class="site-footer__note">{t.footer.note}</span>
     </div>
     <p class="site-footer__rights">{t.footer.rights}</p>
+   </div>
   </div>
 </footer>
 
 <style>
+/* Compact single-row footer — matches the site's established footer style
+   (a two-tier .bp-footer with a separate bottom bar reads as too tall for
+   what's essentially one line of brand info + copyright). */
 .site-footer {
-  background: var(--bpl-bg);
-  padding: var(--bpl-space-12) var(--bpl-space-8);
-  border-top: 1px solid var(--bpl-line);
+  background: var(--bp-color-bg);
+  padding-block: var(--bp-space-12);
+  border-top: 1px solid var(--bp-color-border);
 }
 .site-footer__inner {
-  max-width: 1280px;
-  margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: var(--bpl-space-6);
+  gap: var(--bp-space-6);
 }
 .site-footer__brand {
   display: flex;
   align-items: center;
-  gap: var(--bpl-space-2);
+  gap: var(--bp-space-2);
 }
 .site-footer__wordmark {
-  font: 600 14px/1 var(--bpl-font-sans);
+  font: 600 14px/1 var(--bp-font-sans);
   letter-spacing: -0.01em;
-  color: var(--bpl-ink);
+  color: var(--bp-color-text);
 }
 .site-footer__badge {
-  font: 600 9px/1 var(--bpl-font-mono);
+  font: 600 9px/1 var(--bp-font-mono);
   letter-spacing: 0.16em;
   padding: 2px 5px;
-  background: var(--bpl-mint);
-  color: var(--bpl-mint-ink);
+  background: var(--bp-primary);
+  color: var(--bp-primary-fg);
   border-radius: 3px;
 }
 .site-footer__note {
-  font: 500 11px/1 var(--bpl-font-mono);
+  font: 500 11px/1 var(--bp-font-mono);
   letter-spacing: 0.08em;
-  color: var(--bpl-ink-3);
-  margin-left: var(--bpl-space-4);
+  color: var(--bp-color-text-muted);
+  margin-left: var(--bp-space-4);
 }
 .site-footer__rights {
-  font: 500 11px/1 var(--bpl-font-mono);
+  font: 500 11px/1 var(--bp-font-mono);
   letter-spacing: 0.06em;
-  color: var(--bpl-ink-3);
+  color: var(--bp-color-text-muted);
   margin: 0;
 }
 

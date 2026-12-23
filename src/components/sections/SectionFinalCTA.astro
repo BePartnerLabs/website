@@ -7,7 +7,8 @@ const s = t.finalCta
 const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact?intent=partnership'
 ---
 <section class="final-cta">
-  <div class="final-cta__inner">
+  <div class="bp-content-grid">
+   <div class="bpl-scale-reveal final-cta__inner">
     <div class="final-cta__watermark" aria-hidden="true">
       <BPLMark size={400} variant="watermark" />
     </div>
@@ -15,26 +16,24 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
       <div class="final-cta__eyebrow">{s.eyebrow}</div>
       <h2 class="final-cta__title" set:html={s.title} />
       <p class="final-cta__sub">{s.sub}</p>
-      <a href={contactHref} class="final-cta__btn">{s.button}</a>
+      <a href={contactHref} class="bp-btn bpl-btn-lift final-cta__btn">{s.button}</a>
     </div>
+   </div>
   </div>
 </section>
 
 <style>
 .final-cta {
-  background: var(--bpl-bg);
-  padding: var(--bpl-space-35) var(--bpl-space-8);
-  --bpl-cta-bg:     light-dark(var(--bpl-ink), hsl(from var(--bpl-mint) h s calc(l * 0.4)));
-
+  background: var(--bp-color-bg);
+  padding-block: var(--bp-space-24);
+  --cta-bg:     light-dark(#2e2b27, hsl(from var(--bp-primary) h s calc(l * 0.4)));
 }
 .final-cta__inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  --_bg: var(--bpl-cta-bg, var(--bpl-ink));
+  --_bg: var(--cta-bg, var(--bp-color-text));
   background: var(--_bg);
-  color: var(--bpl-bg);
+  color: var(--bp-color-bg);
   border-radius: 20px;
-  padding: var(--bpl-space-20) var(--bpl-space-16);
+  padding: var(--bp-space-20) var(--bp-space-16);
   position: relative;
   overflow: hidden;
 }
@@ -45,49 +44,36 @@ const contactHref = lang === 'es' ? '/contact?intent=partnership' : '/en/contact
   width: 420px;
   height: 420px;
   opacity: 0.18;
-  color: var(--bpl-mint);
+  color: var(--bp-primary);
   pointer-events: none;
 }
 .final-cta__watermark svg { width: 100%; height: 100%; }
 .final-cta__content { position: relative; max-width: 640px; }
 .final-cta__eyebrow {
-  font: 600 11px/1 var(--bpl-font-mono);
+  font: 600 11px/1 var(--bp-font-mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--bpl-mint);
-  margin-bottom: var(--bpl-space-6);
+  color: var(--bp-primary);
+  margin-bottom: var(--bp-space-6);
 }
 .final-cta__title {
-  --_fs: var(--bpl-text-section-title, clamp(32px, 5.5cqi, 64px));
-  font: 600 var(--_fs)/1.0 var(--bpl-font-sans);
+  --_fs: var(--bp-text-4xl, clamp(32px, 5.5cqi, 64px));
+  font: 600 var(--_fs)/1.0 var(--bp-font-sans);
   letter-spacing: -0.035em;
   margin: 0;
   color: inherit;
 }
-:global(.final-cta__title strong) { color: var(--bpl-mint-ink); font-weight: 600; }
+:global(.final-cta__title strong) { color: var(--bp-primary); font-weight: 600; }
 .final-cta__sub {
-  font: 400 18px/1.55 var(--bpl-font-sans);
-  color: color-mix(in srgb, var(--bpl-bg) 75%, transparent);
-  margin: var(--bpl-space-7) 0 var(--bpl-space-9);
+  font: 400 18px/1.55 var(--bp-font-sans);
+  color: color-mix(in srgb, var(--bp-color-bg) 75%, transparent);
+  margin: var(--bp-space-8) 0 var(--bp-space-8);
   max-width: 540px;
 }
-.final-cta__btn {
-  display: inline-flex;
-  align-items: center;
-  height: 56px;
-  padding: 0 var(--bpl-space-7);
-  background: var(--bpl-mint);
-  color: var(--bpl-mint-ink);
-  border-radius: 10px;
-  font: 500 16px/1 var(--bpl-font-sans);
-  letter-spacing: -0.005em;
-  text-decoration: none;
-  transition: opacity 0.15s;
-}
-.final-cta__btn:hover { opacity: 0.9; }
+.final-cta__btn { margin-top: 0; }
 
 @container page (max-width: 680px) {
-  .final-cta { padding: var(--bpl-space-16) var(--bpl-space-5); }
-  .final-cta__inner { padding: var(--bpl-space-12) var(--bpl-space-8); border-radius: 14px; }
+  .final-cta { padding-block: var(--bp-space-16); }
+  .final-cta__inner { padding: var(--bp-space-12) var(--bp-space-8); border-radius: 14px; }
 }
 </style>

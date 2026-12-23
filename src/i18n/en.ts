@@ -1,4 +1,4 @@
-import type { Translations } from './es';
+import type { Translations } from './es'
 
 export const en: Translations = {
   nav: {
@@ -9,113 +9,106 @@ export const en: Translations = {
     cta: 'Book a discovery →',
   },
   hero: {
-    eyebrow: 'Web partnership · Sprint-based · Shared upside',
-    headingHtml: 'We turn web<br/>presence into a<br/><strong>business engine.</strong>',
-    body: "Focused sprints. Shared ownership. Zero black boxes. We don't sell hours, we don't invent work — and if you don't need us, we'll tell you.",
-    ctaPrimary: 'Book a discovery sprint',
+    eyebrow: 'Web partnership · Senior-led',
+    headingHtml: 'We turn your website into <strong>commercial infrastructure.</strong>',
+    body: 'Most B2B sites look fine and still fail to generate pipeline. We fix that with focused sprints, direct senior involvement, and full visibility into the work — no account managers, no unnecessary retainers.',
+    ctaPrimary: 'Book a website growth review',
     ctaSecondary: 'How we work',
-    sprintLabel: 'Sprint 04 · Conversion',
-    sprintMetric: 'Lead-to-MQL rate',
-    sprintSub: 'From 1.7% baseline · 6-week sprint · co-owned dashboard',
-    sprintWeeks: ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6'],
   },
-  stats: {
-    years: 'years combined',
-    projects: 'projects shipped',
-    lockins: 'retainer lock-ins',
+  narrative: {
+    problem: {
+      eyebrow: 'The problem',
+      title: 'A website that looks fine can still be losing you business.',
+      body: "Traffic arrives, forms get filled, and still the pipeline stays thin. The site isn't broken — it's just not built to qualify, convert, or support a sales process. That gap is invisible until someone tries to grow through it.",
+    },
+    hiddenCost: {
+      eyebrow: 'The hidden cost',
+      title: "Weak positioning becomes everyone's problem.",
+      body: 'Unclear messaging pushes qualification work onto your sales team. Fragmented systems mean manual follow-up. A generic site means every lead has to be sold from scratch, in a call, by a person — instead of by the site itself.',
+    },
+    reframe: {
+      title: "A website isn't a brochure. It's commercial infrastructure.",
+      body: "Treated as infrastructure, a website does real work: it qualifies leads before they reach sales, clarifies positioning before someone asks, and adapts as the business does. That's a different project than a redesign.",
+    },
   },
-  logos: {
-    label: 'Tech stack',
-    items: ['Astro', 'Next.js', 'Payload CMS', 'GSAP', 'Google Analytics', 'Looker Studio'],
-  },
-  integrations: {
-    label: 'We also integrate',
-    items: ['Resend', 'Salesforce', 'Odoo', 'HubSpot', 'Make', 'Zapier'],
-  },
-ai: {
-    eyebrow: '§ 03 · AI & Automation',
-    title: 'AI that <strong>delivers value.</strong>',
-    sub: 'No empty prompt engineering. We build agents, data pipelines and autonomous flows that actually automate decisions.',
+  howWeWork: {
+    eyebrow: 'How we work',
+    title: 'A senior team, embedded in focused sprints.',
+    intro:
+      "We don't sell hours or bundle retainers. Each sprint has a defined scope and a result you can evaluate on its own.",
     items: [
-      { name: 'AI Apps & Agents', desc: 'GPTs, Claude Apps, autonomous agents with memory and context.' },
-      { name: 'AI Crawling & Extraction', desc: 'Pipelines to feed LLMs. Structured scraping.' },
-      { name: 'MCP Server & Tools', desc: 'We build MCP servers for your tools. Open-source to client.' },
-      { name: 'GEO & AI Search', desc: 'Optimization for ChatGPT Search, Perplexity, Gemini. Schema markup.' },
-      { name: 'AI Migration', desc: 'Migration of prompts, agents and flows to your infrastructure.' },
+      {
+        name: 'Discovery Sprint',
+        dur: '2 weeks · fixed scope',
+        desc: "Segmentation, journeys, KPI baseline, prioritized backlog. Enough to know exactly what's needed next.",
+      },
+      {
+        name: 'Web Performance Partnership',
+        dur: '6–12 week sprints',
+        desc: 'Embedded work on conversion, lead generation, and organic growth, with shared ownership of the result.',
+      },
+      {
+        name: 'Growth Partnership',
+        dur: 'Ongoing · shared upside',
+        desc: 'We keep going only as long as the work keeps paying off — for you first.',
+      },
     ],
+    subline:
+      'Stack audits, segment SEO, and KPI dashboards are available as focused add-ons inside any sprint, not separate sales pitches.',
   },
-  services: {
-eyebrow: '§ 01 · Services',
-    title: 'Six <strong>engagements</strong>. Each with <strong>standalone value</strong>.',
-    intro: 'No bundled retainers. Every artifact is approvable on its own — so you can stop or continue with full information.',
-    items: [
-      { n: '01', name: 'Discovery Sprint', dur: '2 weeks · fixed scope', desc: 'Audience segmentation, customer journeys, IA, SEO strategy, KPI baseline, prioritized backlog. Each artifact approvable independently.', tags: ['Strategy', 'Research', 'IA'] },
-      { n: '02', name: 'Web Performance Partnership', dur: 'Sprint-based · 6–12 weeks', desc: 'Embedded sprints to improve conversion, lead generation, organic traffic and retention. We co-own the outcome.', tags: ['Conversion', 'Growth'] },
-      { n: '03', name: 'Tool & Stack Audit', dur: '1 week · roadmap', desc: 'Map your tool chain — forms, CRM, automation, analytics. Identify waste and gaps. Migration roadmap. No new complexity.', tags: ['Ops', 'Audit'] },
-      { n: '04', name: 'SEO by Audience Segment', dur: '4 weeks · architecture', desc: 'Long-tail SEO built around your real buyer segments — not generic keywords. Tied to conversion goals.', tags: ['SEO', 'Content'] },
-      { n: '05', name: 'KPI Baseline & Dashboard', dur: '2 weeks · live setup', desc: 'GA4, Looker Studio dashboard, six-month targets. Internal visibility without custom dev overhead.', tags: ['Data', 'Analytics'] },
-      { n: '06', name: 'Growth Partnership', dur: 'Retainer · shared upside', desc: 'Ongoing sprint-based engagement with shared upside. We grow when you grow — not before.', tags: ['Retainer', 'Growth'] },
-    ],
+  proof: {
+    eyebrow: 'Who we work with',
+    title: 'Companies that have outgrown a brochure website.',
+    body: "We're currently in an embedded partnership with Amerikiosks, a retail kiosk business, rebuilding their web presence to support a more complex sales and positioning need than their previous site could carry. That's the kind of company this model is built for: real operational complexity, a sales team that needs the site to do more of the qualifying work, and no patience for agency theater.",
   },
-  testimonial: {
-    quote: '',
-    author: '',
-    role: '',
-    company: '',
-    metricLabel: '',
-    metricValue: '',
-    metricDelta: '',
-    metricSub: '',
+  operatingModel: {
+    eyebrow: 'Operating model',
+    title: 'Senior by design. Embedded by default.',
+    body: 'Every engagement is led directly by the people shaping the work. No account-manager layers, no unnecessary handoffs, and no separation between strategic decisions and execution.',
+    supportLine:
+      'A senior team across strategy, design, and technical delivery — working closely with you each sprint, with clear ownership, visible progress, and shared accountability for the result.',
   },
-  partner: {
-    eyebrow: '§ 02 · The partner model',
-    title: 'Clients are <strong>not accounts.</strong>',
-    sub: 'They are co-owners of the outcome. Every engagement is structured around shared upside, transparent gates, and deliverables that have standalone value.',
-    labelAgency: 'Agency model',
-    labelPartner: 'Partner model',
-    agency: ['Hours billed against scope', 'Retainer-driven dependency', 'Opaque deliverables, vague gates', 'Client as account'],
-    model: ['Outcomes priced, not hours', 'Shared upside, sprint-based', 'Standalone-valuable artifacts', 'Client as co-owner'],
-  },
-process: {
-    eyebrow: '§ 04 · How we work',
-    title: 'A <strong>sprint-based</strong> <strong>laboratory</strong>.',
-    sub: "Two-week cycles. Public commitments. Co-owned dashboards. If something isn't working, we say it.",
-    steps: [
-      { n: 'W1', t: 'Frame', d: 'We define the one metric that matters. Everything else is noise.' },
-      { n: 'W2', t: 'Map', d: 'Audiences, journeys, friction points. Public artifacts you can approve independently.' },
-      { n: 'W3-4', t: 'Build', d: 'Co-owned execution. Daily commits. Visible dashboard from day one.' },
-      { n: 'W5', t: 'Measure', d: 'Baseline → result, in your numbers. Not vanity, not abstractions.' },
-      { n: 'W6', t: 'Decide', d: 'Continue, descope, or hand off. We tell you which — even when continuing pays us less.' },
-    ],
-  },
-founders: {
-    eyebrow: '§ 05 · The founders',
-    title: '45+ <strong>years</strong>, embedded as <strong>partners</strong>.',
-    sub: 'No account managers. No layered teams. The three founders work directly with you, every sprint.',
-    items: [
-      { role: 'Technology', roleFull: 'Co-Founder & CTO', initials: 'TEC', bio: 'Solutions Architect, 13+ years. Former CTO leading teams of 25+. 30+ projects delivered. Industrial engineering rigor: bottleneck thinking, process optimization, zero over-engineering.', stat: '30+', statLabel: 'projects' },
-      { role: 'Design', roleFull: 'Co-Founder & Design Director', initials: 'DIS', bio: '15+ years leading design at the highest level of corporate and financial services. Experience directing design teams at global-scale retail and insurance conglomerates.', stat: '15+', statLabel: 'years at scale' },
-      { role: 'Operations', roleFull: 'Co-Founder & COO', initials: 'OPS', bio: '15+ years delivering complex digital projects in fintech, telco and retail at global scale. Operational discipline, clean handoffs, commitments that are kept.', stat: 'Fintech', statLabel: 'Telco · Retail' },
-    ],
+  transparency: {
+    title: 'No black boxes.',
+    body: "You see the backlog, the milestones, and the dashboard from day one. If a sprint isn't working, we say so before you have to ask — even when continuing would pay us more.",
   },
   faq: {
     eyebrow: 'Frequently asked questions',
     items: [
-      { q: 'How is this different from an agency retainer?', a: 'We price outcomes, not hours. Every engagement has a defined scope, a measurable success metric, and standalone-valuable artifacts. You can stop after any sprint with everything documented and approved.' },
-      { q: 'What does "shared upside" actually mean?', a: 'For Growth Partnerships, part of our compensation is tied to the metric we committed to. We grow when you grow. We have the same skin in the game as your internal team.' },
-      { q: 'Do we need to use specific tools?', a: "No. We map your existing stack and improve it. If migration is needed we build a roadmap, but introducing new complexity is the last resort, not the first." },
-      { q: 'How fast can we start?', a: 'A Discovery Sprint starts within 2 weeks of signing. A Web Performance sprint within 1 week, depending on scope.' },
-      { q: "What if we don't need a sprint?", a: "We'll tell you. Honesty is the operating principle, not a slide value. A 30-minute call is enough to know if we're a fit." },
+      {
+        q: 'Do I need an agency or a partner like you?',
+        a: "It depends on how well-defined the problem is. If you already know exactly what to build, an agency with more hands might be faster. If you're not sure where the leak is — conversion, traffic, retention — a 2-week Discovery Sprint shows you, with no further commitment.",
+      },
+      {
+        q: 'How is this different from an agency retainer?',
+        a: 'We charge for results, not hours. Each engagement has a defined scope, a measurable success metric, and artifacts with independent value. You can stop after any sprint with everything documented and approved.',
+      },
+      {
+        q: "What does 'shared upside' mean in practice?",
+        a: 'In Growth Partnerships, part of our compensation is tied to the committed metric. We grow when you grow. We have the same skin in the game as your internal team.',
+      },
+      {
+        q: 'Do we need to use specific tools?',
+        a: 'No. We map your current stack and improve it. If migration is needed we build a roadmap, but introducing new complexity is the last resort, not the first.',
+      },
+      {
+        q: 'How quickly can we start?',
+        a: 'A Discovery Sprint starts within 2 weeks of signing. A Web Performance sprint in 1 week, depending on scope.',
+      },
+      {
+        q: "What if we don't need a sprint?",
+        a: "We'll tell you. Honesty is an operating principle, not a value on a slide. A 30-minute call is enough to know if we're a fit.",
+      },
     ],
   },
   finalCta: {
-    eyebrow: 'Honesty as operating principle',
+    eyebrow: 'Honesty as an operating principle',
     title: "If <strong>you don't need us</strong>, we'll tell you.",
-    sub: "A 30-minute discovery call to see if a sprint is the right next step. No pitch deck.",
+    sub: "A 30-minute website growth review — what's working, what's costing you leads, and whether a sprint is worth it. No pitch deck.",
     button: 'Book the call →',
   },
   footer: {
-    note: 'Be Partner Labs · Santiago · Bogotá · Mexico City',
+    note: 'Be Partner Labs · Based in Santiago, Chile · Global reach',
     rights: '© 2026 Be Partner Labs. Honesty is not a value on a slide.',
   },
   theme: {
@@ -150,6 +143,7 @@ founders: {
       required: 'This field is required.',
       emailInvalid: 'Please enter a valid email.',
       server: 'Something went wrong. Please try again later.',
+      turnstile: 'Security check failed. Please reload the page and try again.',
     },
   },
-};
+}

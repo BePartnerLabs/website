@@ -25,7 +25,8 @@
     "errors": {
       "required": "This field is required.",
       "emailInvalid": "Enter a valid email address.",
-      "server": "Something went wrong. Please try again later."
+      "server": "Something went wrong. Please try again later.",
+      "turnstile": "Security check failed. Please reload the page and try again."
     }
   },
   "footer": {

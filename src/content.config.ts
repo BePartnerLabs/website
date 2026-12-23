@@ -1,26 +1,28 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection } from 'astro:content'
+import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
-import { glob } from 'astro/loaders';
 
 const pageSchema = z.object({
   title: z.string(),
   description: z.string(),
   pathToTranslate: z.string(),
-});
+})
 
 const navSchema = z.object({
-  items: z.array(z.object({
-    key: z.string(),
-    label: z.string(),
-    href: z.string(),
-  })),
+  items: z.array(
+    z.object({
+      key: z.string(),
+      label: z.string(),
+      href: z.string(),
+    }),
+  ),
   cta: z.object({
     label: z.string(),
     href: z.string(),
   }),
-});
+})
 
-const sectionsSchema = z.record(z.string(), z.any());
+const sectionsSchema = z.record(z.string(), z.any())
 
 export const collections = {
   sectionsEs: defineCollection({
@@ -47,4 +49,4 @@ export const collections = {
     loader: glob({ base: 'src/content/navigation/en', pattern: '**/*.json' }),
     schema: navSchema,
   }),
-};
+}

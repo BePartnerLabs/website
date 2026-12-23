@@ -7,113 +7,106 @@ export const es = {
     cta: 'Reservar discovery →',
   },
   hero: {
-    eyebrow: 'Sprints web · Modelo de partner · Upside compartido',
-    headingHtml: 'Convertimos tu web<br/>en un <strong>motor<br/>de negocio.</strong>',
-    body: 'Sprints enfocados. Co-propiedad del resultado. Cero cajas negras. No vendemos horas, no inventamos trabajo — y si no nos necesitas, te lo decimos.',
-    ctaPrimary: 'Reservar discovery sprint',
+    eyebrow: 'Partnership web · Liderado por seniors',
+    headingHtml: 'Convertimos tu sitio en <strong>infraestructura comercial.</strong>',
+    body: 'La mayoría de los sitios B2B se ven bien y aun así no generan pipeline. Lo resolvemos con sprints enfocados, involucramiento directo de seniors y visibilidad total del trabajo — sin account managers, sin retainers innecesarios.',
+    ctaPrimary: 'Reservar una revisión de crecimiento',
     ctaSecondary: 'Cómo trabajamos',
-    sprintLabel: 'Sprint 04 · Conversión',
-    sprintMetric: 'Tasa Lead → MQL',
-    sprintSub: 'Desde 1.7% · sprint de 6 semanas · panel co-gestionado',
-    sprintWeeks: ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'],
   },
-  stats: {
-    years: 'años combinados',
-    projects: 'proyectos entregados',
-    lockins: 'retainers obligatorios',
+  narrative: {
+    problem: {
+      eyebrow: 'El problema',
+      title: 'Un sitio que se ve bien puede seguir haciéndote perder negocio.',
+      body: 'Llega tráfico, se llenan formularios, y el pipeline sigue delgado. El sitio no está roto — simplemente no está construido para calificar, convertir o apoyar un proceso de ventas. Esa brecha es invisible hasta que alguien intenta crecer a través de ella.',
+    },
+    hiddenCost: {
+      eyebrow: 'El costo oculto',
+      title: 'Un posicionamiento débil se vuelve problema de todos.',
+      body: 'Un mensaje poco claro traslada el trabajo de calificación a tu equipo de ventas. Sistemas fragmentados significan seguimiento manual. Un sitio genérico obliga a vender cada lead desde cero, en una llamada, por una persona — en lugar de que lo haga el sitio.',
+    },
+    reframe: {
+      title: 'Un sitio web no es un folleto. Es infraestructura comercial.',
+      body: 'Tratado como infraestructura, un sitio hace trabajo real: califica leads antes de que lleguen a ventas, aclara el posicionamiento antes de que alguien pregunte, y se adapta a medida que el negocio lo hace. Es un proyecto distinto a un rediseño.',
+    },
   },
-logos: {
-    label: 'Stack tecnológico',
-    items: ['Astro', 'Next.js', 'Payload CMS', 'GSAP', 'Google Analytics', 'Looker Studio'],
-  },
-  integrations: {
-    label: 'También integramos',
-    items: ['Resend', 'Salesforce', 'Odoo', 'HubSpot', 'Make', 'Zapier'],
-  },
-ai: {
-    eyebrow: '§ 03 · AI & Automatización',
-    title: 'IA que <strong>entrega valor.</strong>',
-    sub: 'No prompt engineering vacío. Construimos agentes, pipelines de datos y flujos autonomous que realmente automatizan decisiones.',
+  howWeWork: {
+    eyebrow: 'Cómo trabajamos',
+    title: 'Un equipo senior, embebido en sprints enfocados.',
+    intro:
+      'No vendemos horas ni empaquetamos retainers. Cada sprint tiene un alcance definido y un resultado que puedes evaluar por sí solo.',
     items: [
-      { name: 'AI Apps & Agentes', desc: 'GPTs, Claude Apps, agentes autonomous con memoria y contexto.' },
-      { name: 'AI Crawling & Extraction', desc: 'Pipeline para alimentar LLMs propios o externos. scrapeo estructurado.' },
-      { name: 'MCP Server & Tools', desc: 'Creamos servers MCP para tus herramientas. Código abierto al cliente.' },
-      { name: 'GEO & AI Search', desc: 'Optimización para ChatGPT Search, Perplexity, Gemini. Schema markup y contenido.' },
-      { name: 'Migra IA', desc: 'Migración de prompts, agents y flows a tu infraestructura.私有.' },
+      {
+        name: 'Discovery Sprint',
+        dur: '2 semanas · alcance fijo',
+        desc: 'Segmentación, journeys, baseline de KPIs, backlog priorizado. Suficiente para saber exactamente qué sigue.',
+      },
+      {
+        name: 'Web Performance Partnership',
+        dur: 'Sprints de 6–12 semanas',
+        desc: 'Trabajo embebido en conversión, generación de leads y crecimiento orgánico, con co-propiedad del resultado.',
+      },
+      {
+        name: 'Growth Partnership',
+        dur: 'Continuo · upside compartido',
+        desc: 'Seguimos solo mientras el trabajo siga dando resultado — primero para ti.',
+      },
     ],
+    subline:
+      'Auditorías de stack, SEO por segmento y dashboards de KPIs están disponibles como add-ons enfocados dentro de cualquier sprint, no como pitches separados.',
   },
-  services: {
-eyebrow: '§ 01 · Servicios',
-    title: 'Seis <strong>engagements</strong>. Cada uno con <strong>valor independiente</strong>.',
-    intro: 'Sin retainers empaquetados. Cada artefacto se aprueba por sí solo — para que puedas detener o continuar con información completa.',
-    items: [
-      { n: '01', name: 'Discovery Sprint', dur: '2 semanas · alcance fijo', desc: 'Segmentación de audiencia, customer journeys, IA, estrategia SEO, baseline de KPIs, backlog priorizado. Cada artefacto aprobable de forma independiente.', tags: ['Estrategia', 'Research', 'IA'] },
-      { n: '02', name: 'Web Performance Partnership', dur: 'Por sprint · 6–12 semanas', desc: 'Sprints embebidos para mejorar conversión, generación de leads, tráfico orgánico y retención. Co-propiedad del resultado.', tags: ['Conversión', 'Growth'] },
-      { n: '03', name: 'Auditoría de Stack', dur: '1 semana · roadmap', desc: 'Mapeamos tu stack — forms, CRM, automatización, analytics. Identificamos desperdicio y gaps. Roadmap de migración. Sin nueva complejidad.', tags: ['Ops', 'Auditoría'] },
-      { n: '04', name: 'SEO por Segmento', dur: '4 semanas · arquitectura', desc: 'SEO long-tail construido sobre tus segmentos reales de comprador — no keywords genéricas. Atado a objetivos de conversión.', tags: ['SEO', 'Contenido'] },
-      { n: '05', name: 'Baseline de KPIs & Panel', dur: '2 semanas · live', desc: 'GA4, panel en Looker Studio, metas a seis meses. Visibilidad interna sin overhead de desarrollo.', tags: ['Data', 'Analytics'] },
-      { n: '06', name: 'Growth Partnership', dur: 'Retainer · upside compartido', desc: 'Engagement continuo basado en sprints con upside compartido. Crecemos cuando creces — no antes.', tags: ['Retainer', 'Growth'] },
-    ],
+  proof: {
+    eyebrow: 'Con quién trabajamos',
+    title: 'Empresas que ya superaron el sitio tipo folleto.',
+    body: 'Actualmente tenemos un partnership embebido con Amerikiosks, un negocio de kioscos retail, reconstruyendo su presencia web para soportar una necesidad de ventas y posicionamiento más compleja de la que su sitio anterior podía sostener. Ese es el tipo de empresa para el que está pensado este modelo: complejidad operativa real, un equipo de ventas que necesita que el sitio haga más trabajo de calificación, y cero paciencia para el teatro de agencia.',
   },
-testimonial: {
-    quote: '',
-    author: '',
-    role: '',
-    company: '',
-    metricLabel: '',
-    metricValue: '',
-    metricDelta: '',
-    metricSub: '',
+  operatingModel: {
+    eyebrow: 'Modelo operativo',
+    title: 'Senior por diseño. Embebido por defecto.',
+    body: 'Cada engagement es liderado directamente por las personas que hacen el trabajo. Sin capas de account managers, sin handoffs innecesarios, y sin separación entre las decisiones estratégicas y la ejecución.',
+    supportLine:
+      'Un equipo senior en estrategia, diseño y entrega técnica — trabajando de cerca contigo en cada sprint, con propiedad clara, progreso visible y responsabilidad compartida por el resultado.',
   },
-  partner: {
-    eyebrow: '§ 02 · El modelo partner',
-    title: 'Los clientes <strong>no son cuentas.</strong>',
-    sub: 'Son co-propietarios del resultado. Cada engagement se estructura con upside compartido, hitos transparentes y entregables con valor independiente.',
-    labelAgency: 'Modelo agencia',
-    labelPartner: 'Modelo partner',
-    agency: ['Horas facturadas contra alcance', 'Dependencia por retainer', 'Entregables opacos, hitos vagos', 'Cliente como cuenta'],
-    model: ['Resultado, no horas', 'Upside compartido por sprint', 'Artefactos con valor independiente', 'Cliente como co-propietario'],
-  },
-  process: {
-    eyebrow: '§ 04 · Cómo trabajamos',
-    title: 'Un <strong>laboratorio</strong> basado en <strong>sprints</strong>.',
-    sub: 'Ciclos de dos semanas. Compromisos públicos. Paneles co-gestionados. Si algo no funciona, lo decimos.',
-    steps: [
-      { n: 'S1', t: 'Encuadrar', d: 'Definimos la única métrica que importa. Todo lo demás es ruido.' },
-      { n: 'S2', t: 'Mapear', d: 'Audiencias, journeys, puntos de fricción. Artefactos públicos que apruebas de forma independiente.' },
-      { n: 'S3-4', t: 'Construir', d: 'Ejecución co-gestionada. Commits diarios. Panel visible desde el día uno.' },
-      { n: 'S5', t: 'Medir', d: 'Baseline → resultado, en tus números. Sin vanity metrics, sin abstracciones.' },
-      { n: 'S6', t: 'Decidir', d: 'Continuar, descopear, o handoff. Te decimos cuál — incluso cuando continuar nos paga menos.' },
-    ],
-  },
-founders: {
-    eyebrow: '§ 05 · Los fundadores',
-    title: '45+ <strong>años</strong>, embebidos como <strong>partners</strong>.',
-    sub: 'Sin account managers. Sin capas de equipos. Los tres fundadores trabajan contigo directamente, cada sprint.',
-    items: [
-      { role: 'Tecnología', roleFull: 'Co-Founder & Director de Tecnología', initials: 'TEC', bio: 'Arquitecto de Soluciones, 13+ años. Ex-CTO liderando equipos de 25+. 30+ proyectos entregados. Rigor de ingeniería industrial: pensamiento de cuellos de botella, optimización de procesos, cero sobre-ingeniería.', stat: '30+', statLabel: 'proyectos' },
-      { role: 'Diseño', roleFull: 'Co-Founder & Director de Diseño', initials: 'DIS', bio: '15+ años liderando diseño al más alto nivel del corporativo y servicios financieros. Experiencia dirigiendo equipos de diseño en conglomerados de retail y seguros a escala global.', stat: '15+', statLabel: 'años a escala' },
-      { role: 'Operaciones', roleFull: 'Co-Founder & Director de Operaciones', initials: 'OPS', bio: '15+ años entregando proyectos digitales complejos en fintech, telco y retail a escala global. Disciplina operativa, handoffs limpios, compromisos que se cumplen.', stat: 'Fintech', statLabel: 'Telco · Retail' },
-    ],
+  transparency: {
+    title: 'Cero cajas negras.',
+    body: 'Ves el backlog, los hitos y el dashboard desde el día uno. Si un sprint no está funcionando, te lo decimos antes de que tengas que preguntar — incluso cuando seguir nos convendría más a nosotros.',
   },
   faq: {
     eyebrow: 'Preguntas frecuentes',
     items: [
-      { q: '¿En qué se diferencia esto de un retainer de agencia?', a: 'Cobramos por resultado, no por horas. Cada engagement tiene alcance definido, métrica de éxito medible y artefactos con valor independiente. Puedes detener después de cualquier sprint con todo documentado y aprobado.' },
-      { q: '¿Qué significa "upside compartido" en la práctica?', a: 'En Growth Partnerships, parte de nuestra compensación está atada a la métrica comprometida. Crecemos cuando creces. Tenemos la misma piel en el juego que tu equipo interno.' },
-      { q: '¿Necesitamos usar herramientas específicas?', a: 'No. Mapeamos tu stack actual y lo mejoramos. Si hay que migrar construimos un roadmap, pero introducir complejidad nueva es el último recurso, no el primero.' },
-      { q: '¿Qué tan rápido podemos empezar?', a: 'Un Discovery Sprint arranca en 2 semanas desde la firma. Un sprint de Web Performance en 1 semana, según alcance.' },
-      { q: '¿Y si no necesitamos un sprint?', a: 'Te lo decimos. La honestidad es principio operativo, no valor en un slide. Una llamada de 30 minutos basta para saber si encajamos.' },
+      {
+        q: '¿Necesito una agencia o un partner como ustedes?',
+        a: 'Depende de qué tan bien definido esté el problema. Si ya sabes exactamente qué construir, una agencia con más manos puede ser más rápida. Si no estás seguro de dónde está la fuga — conversión, tráfico, retención — un Discovery Sprint de 2 semanas te lo muestra, sin compromiso posterior.',
+      },
+      {
+        q: '¿En qué se diferencia esto de un retainer de agencia?',
+        a: 'Cobramos por resultado, no por horas. Cada engagement tiene alcance definido, métrica de éxito medible y artefactos con valor independiente. Puedes detener después de cualquier sprint con todo documentado y aprobado.',
+      },
+      {
+        q: "¿Qué significa 'upside compartido' en la práctica?",
+        a: 'En Growth Partnerships, parte de nuestra compensación está atada a la métrica comprometida. Crecemos cuando creces. Tenemos la misma piel en el juego que tu equipo interno.',
+      },
+      {
+        q: '¿Necesitamos usar herramientas específicas?',
+        a: 'No. Mapeamos tu stack actual y lo mejoramos. Si hay que migrar construimos un roadmap, pero introducir complejidad nueva es el último recurso, no el primero.',
+      },
+      {
+        q: '¿Qué tan rápido podemos empezar?',
+        a: 'Un Discovery Sprint arranca dentro de 2 semanas desde la firma. Un sprint de Web Performance en 1 semana, según alcance.',
+      },
+      {
+        q: '¿Y si no necesitamos un sprint?',
+        a: 'Te lo decimos. La honestidad es un principio operativo, no un valor en un slide. Una llamada de 30 minutos basta para saber si encajamos.',
+      },
     ],
   },
   finalCta: {
     eyebrow: 'Honestidad como principio operativo',
     title: 'Si <strong>no nos necesitas</strong>, te lo decimos.',
-    sub: 'Una llamada de 30 minutos para ver si un sprint es el siguiente paso correcto. Sin pitch deck.',
+    sub: 'Una revisión de crecimiento web de 30 minutos — qué está funcionando, qué te está costando leads, y si un sprint vale la pena. Sin pitch deck.',
     button: 'Reservar la llamada →',
   },
   footer: {
-    note: 'Be Partner Labs · Santiago · Bogotá · Ciudad de México',
+    note: 'Be Partner Labs · Con base en Santiago, Chile · Alcance global',
     rights: '© 2026 Be Partner Labs. La honestidad no es un valor en un slide.',
   },
   theme: {
@@ -148,8 +141,9 @@ founders: {
       required: 'Este campo es obligatorio.',
       emailInvalid: 'Ingresa un correo válido.',
       server: 'Algo salió mal. Intenta de nuevo más tarde.',
+      turnstile: 'Verificación de seguridad fallida. Recarga la página e intenta de nuevo.',
     },
   },
-};
+}
 
-export type Translations = typeof es;
+export type Translations = typeof es

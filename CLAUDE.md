@@ -1,18 +1,18 @@
 # Astro Website
 
-Production BePartnerLabs site built with Astro 6.
+Production BePartnerLabs site built with Astro 7.
 
 ## Stack
 
-- **Astro 6** — static site generator
+- **Astro 7** — on Cloudflare Workers (`@astrojs/cloudflare`)
 - **Node** ≥ 22.12.0
 
 ## Commands
 
 ```sh
-npm run dev      # dev server at localhost:4321
-npm run build    # production build
-npm run preview  # preview production build locally
+pnpm run dev      # dev server at localhost:4321
+pnpm run build    # production build
+pnpm run preview  # preview production build locally
 ```
 
 ## Design Reference

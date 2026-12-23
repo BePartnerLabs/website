@@ -38,14 +38,14 @@ const { t } = Astro.props;
   height: var(--_size);
   padding: 0;
   background: none;
-  border: 1px solid var(--bpl-line);
-  border-radius: var(--bpl-radius-sm);
-  color: var(--bpl-ink-2);
+  border: 1px solid var(--bp-color-border);
+  border-radius: var(--bp-radius-sm);
+  color: var(--bp-color-text-muted);
   cursor: pointer;
-  transition: color var(--bpl-dur-fast) var(--bpl-ease-std), border-color var(--bpl-dur-fast) var(--bpl-ease-std);
+  transition: color var(--bp-duration-fast) var(--bp-ease), border-color var(--bp-duration-fast) var(--bp-ease);
 }
-.theme-toggle:hover { color: var(--bpl-ink); border-color: var(--bpl-ink-3); }
-.theme-toggle:focus-visible { outline: 2px solid var(--bpl-focus); outline-offset: 2px; }
+.theme-toggle:hover { color: var(--bp-color-text); border-color: var(--bp-color-text-muted); }
+.theme-toggle:focus-visible { outline: none; box-shadow: var(--bp-focus-ring); }
 
 /* Show sun in dark mode, moon in light mode */
 :global([data-theme="dark"]) .theme-toggle__sun  { display: block; }

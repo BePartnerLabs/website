@@ -1,15 +1,10 @@
 ---
 interface Props {
-  elevated?: boolean
-  flush?: boolean
+  interactive?: boolean
   class?: string
 }
-const { elevated = false, flush = false, class: className = '' } = Astro.props
-const classes = [
-  'bpl-card',
-  elevated ? 'bpl-card--elevated' : '',
-  flush ? 'bpl-card--flush' : '',
-  className,
-].filter(Boolean).join(' ')
+const { interactive = false, class: className = '' } = Astro.props
+const classes = ['bp-card', interactive ? 'bp-card--interactive' : '', className]
+  .filter(Boolean).join(' ')
 ---
 <div class={classes}><slot /></div>

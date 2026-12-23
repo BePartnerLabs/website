@@ -1,0 +1,95 @@
+---
+import type { Translations } from '../../i18n/es'
+import Card from '../ds/Card.astro'
+import { buildServiceSchema } from '../../utils/schema'
+interface Props { t: Translations }
+const { t } = Astro.props
+const s = t.howWeWork
+const schema = buildServiceSchema(s.items)
+---
+<section class="how-we-work" id="how-we-work" data-section="how-we-work">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <div class="bp-content-grid">
+   <div class="how-we-work__inner">
+    <div class="how-we-work__head">
+      <div class="how-we-work__eyebrow">{s.eyebrow}</div>
+      <h2 class="how-we-work__title">{s.title}</h2>
+      <p class="how-we-work__intro">{s.intro}</p>
+    </div>
+    <ul class="how-we-work__grid" role="list">
+      {s.items.map(item => (
+        <li class="bpl-animate">
+          <Card interactive>
+            <div class="hw-card__name">{item.name}</div>
+            <div class="hw-card__dur">{item.dur}</div>
+            <p class="hw-card__desc">{item.desc}</p>
+          </Card>
+        </li>
+      ))}
+    </ul>
+    <p class="how-we-work__subline">{s.subline}</p>
+   </div>
+  </div>
+</section>
+
+<style>
+.how-we-work { background: var(--bp-color-bg); padding-block: var(--bp-space-24); }
+.how-we-work__head { max-width: 640px; margin: 0 auto var(--bp-space-16); text-align: center; }
+.how-we-work__eyebrow {
+  font: 600 var(--bp-text-xs)/1 var(--bp-font-mono);
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--bp-primary-hover);
+  margin-bottom: var(--bp-space-4);
+}
+.how-we-work__title {
+  font: 600 var(--bp-text-3xl)/1.15 var(--bp-font-sans);
+  letter-spacing: -0.02em; color: var(--bp-color-text); margin: 0;
+}
+.how-we-work__intro {
+  font: 400 var(--bp-text-lg)/1.55 var(--bp-font-sans);
+  color: var(--bp-color-text-muted); margin: var(--bp-space-4) 0 0;
+}
+.how-we-work__grid {
+  --_min: var(--card-grid-min, 16rem);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--_min), 1fr)); gap: var(--bp-space-4);
+  list-style: none; margin: 0 0 var(--bp-space-10); padding: 0;
+}
+/* Stagger card reveals by offsetting each card's own scroll-range start
+   (more reliable across browsers than animation-delay on a view() timeline). */
+.how-we-work__grid > li:nth-child(2) { animation-range: entry 10% entry 90%; }
+.how-we-work__grid > li:nth-child(3) { animation-range: entry 20% entry 100%; }
+/* Progressive enhancement: align name/duration/description rows across cards via subgrid.
+   No-op (falls back to independent card heights) in browsers without subgrid support. */
+@supports (grid-template-rows: subgrid) {
+  .how-we-work__grid { grid-template-rows: auto auto 1fr; }
+  .how-we-work__grid > li {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .how-we-work__grid > li > :global(.bp-card) {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+  .hw-card__name { grid-row: 1; }
+  .hw-card__dur  { grid-row: 2; }
+  .hw-card__desc { grid-row: 3; }
+}
+.hw-card__name { font: 600 var(--bp-text-lg)/1.2 var(--bp-font-sans); color: var(--bp-color-text); }
+.hw-card__dur {
+  font: 500 var(--bp-text-xs)/1 var(--bp-font-mono); letter-spacing: 0.06em;
+  color: var(--bp-color-text-muted); margin-top: var(--bp-space-2);
+}
+.hw-card__desc {
+  font: 400 var(--bp-text-base)/1.55 var(--bp-font-sans); color: var(--bp-color-text-muted);
+  margin: var(--bp-space-4) 0 0;
+}
+.how-we-work__subline {
+  font: 400 var(--bp-text-sm)/1.5 var(--bp-font-sans); color: var(--bp-color-text-muted);
+  text-align: center; max-width: 560px; margin: 0 auto;
+}
+
+@container page (max-width: 680px) {
+  .how-we-work { padding-block: var(--bp-space-16); }
+}
+</style>
