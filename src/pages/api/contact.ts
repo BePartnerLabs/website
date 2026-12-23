@@ -2,6 +2,7 @@ import { env } from 'cloudflare:workers'
 import type { APIRoute } from 'astro'
 import { getDb } from '../../db/client'
 import { contactSubmissions } from '../../db/schema'
+import { notifyContact } from '../../notifications/contact'
 
 const VALID_INTENTS = ['discovery', 'partnership', 'general']
 
@@ -100,13 +101,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   try {
     const db = getDb(env.DB)
-    await db.insert(contactSubmissions).values({
-      name,
-      email,
-      company: company || null,
-      message,
-      intent: safeIntent,
-    })
+    const submission = { name, email, company: company || null, message, intent: safeIntent }
+    await db.insert(contactSubmissions).values(submission)
+    await notifyContact(env.EMAIL, submission)
 
     return new Response(JSON.stringify({ success: true }), {
       status: 200,

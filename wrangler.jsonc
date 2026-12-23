@@ -3,6 +3,9 @@
   "name": "website",
   "compatibility_date": "2026-07-01",
   "compatibility_flags": ["nodejs_compat"],
+  "send_email": [
+    { "name": "EMAIL", "allowed_destination_addresses": ["hola@bepartnerlabs.com"] }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
