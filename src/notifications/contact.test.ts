@@ -41,3 +41,40 @@ describe('contact notification', { tags: ['issue-10'] }, () => {
     error.mockRestore()
   })
 })
+
+describe('branded contact email', { tags: ['issue-12'] }, () => {
+  it('shows every field, with the intent in plain words', () => {
+    const { html, text } = buildContactNotification(submission)
+    for (const value of ['Ana Pérez', 'ana@example.com', 'Acme', 'Necesitamos un sitio nuevo.']) {
+      expect(html).toContain(value)
+    }
+    expect(html).toContain('Agendar una llamada')
+    expect(text).toContain('Motivo: Agendar una llamada')
+  })
+
+  it('escapes what the visitor typed', () => {
+    const { html } = buildContactNotification({
+      ...submission,
+      name: '<img src=x onerror=alert(1)>',
+      email: '"><b>x@example.com',
+      message: '<a href="https://evil.example">Entra aquí</a>',
+    })
+    expect(html).not.toContain('<img src=x')
+    expect(html).not.toContain('"><b>')
+    expect(html).not.toContain('<a href="https://evil.example"')
+  })
+
+  it('keeps the line breaks of the message', () => {
+    const { html } = buildContactNotification({ ...submission, message: 'uno\r\ndos\ntres' })
+    expect(html).toContain('uno<br>dos<br>tres')
+  })
+
+  it('has a reply button that writes to the visitor', () => {
+    const { html } = buildContactNotification(submission)
+    expect(html).toContain('href="mailto:ana%40example.com?subject=')
+  })
+
+  it('leaves the company out when there is none', () => {
+    expect(buildContactNotification({ ...submission, company: null }).html).not.toContain('Empresa')
+  })
+})
