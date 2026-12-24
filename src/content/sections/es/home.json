@@ -1,69 +1,69 @@
 {
   "hero": {
-    "eyebrow": "Partnership web · Liderado por seniors",
-    "headingHtml": "Convertimos tu sitio en <strong>infraestructura comercial.</strong>",
-    "body": "La mayoría de los sitios B2B se ven bien y aun así no generan pipeline. Lo resolvemos con sprints enfocados, involucramiento directo de seniors y visibilidad total del trabajo — sin account managers, sin retainers innecesarios.",
-    "ctaPrimary": "Reservar una revisión de crecimiento",
+    "eyebrow": "Sitio, ventas y operación · Equipo senior",
+    "headingHtml": "Conectamos tu sitio, tus ventas y <strong>tu operación.</strong>",
+    "body": "Construimos sistemas que llevan cada lead desde tu sitio hasta tu equipo de ventas, sin planillas ni pasos manuales de por medio. Precio fijo por entregable, trato directo con quienes hacen el trabajo y todo en tus propias cuentas.",
+    "ctaPrimary": "Agendar una llamada",
     "ctaSecondary": "Cómo trabajamos"
   },
   "narrative": {
     "problem": {
       "eyebrow": "El problema",
-      "title": "Un sitio que se ve bien puede seguir haciéndote perder negocio.",
-      "body": "Llega tráfico, se llenan formularios, y el pipeline sigue delgado. El sitio no está roto — simplemente no está construido para calificar, convertir o apoyar un proceso de ventas. Esa brecha es invisible hasta que alguien intenta crecer a través de ella."
+      "title": "Tu sitio, tus ventas y tu operación no se hablan.",
+      "body": "Llega un lead, alguien lo copia a una planilla, otra persona lo reparte por correo y nadie sabe de qué campaña vino. Cada herramienta funciona por separado; lo que se pierde, se pierde entre una y otra."
     },
     "hiddenCost": {
       "eyebrow": "El costo oculto",
-      "title": "Un posicionamiento débil se vuelve problema de todos.",
-      "body": "Un mensaje poco claro traslada el trabajo de calificación a tu equipo de ventas. Sistemas fragmentados significan seguimiento manual. Un sitio genérico obliga a vender cada lead desde cero, en una llamada, por una persona — en lugar de que lo haga el sitio."
+      "title": "Lo que no está conectado lo paga tu equipo.",
+      "body": "Seguimiento a mano, datos duplicados y respuestas que tardan. Y cuando quieres saber qué inversión trajo ventas, no hay cómo responderlo."
     },
     "reframe": {
-      "title": "Un sitio web no es un folleto. Es infraestructura comercial.",
-      "body": "Tratado como infraestructura, un sitio hace trabajo real: califica leads antes de que lleguen a ventas, aclara el posicionamiento antes de que alguien pregunte, y se adapta a medida que el negocio lo hace. Es un proyecto distinto a un rediseño."
+      "title": "Un solo recorrido, del primer clic a la venta.",
+      "body": "El sitio capta y califica, el CRM asigna y registra, y la operación recibe lo que necesita. Partimos por el tramo que más te está costando y conectamos el resto cuando tenga sentido."
     }
   },
   "howWeWork": {
     "eyebrow": "Cómo trabajamos",
-    "title": "Un equipo senior, embebido en sprints enfocados.",
-    "intro": "No vendemos horas ni empaquetamos retainers. Cada sprint tiene un alcance definido y un resultado que puedes evaluar por sí solo.",
+    "title": "Tres formas de trabajar, con el precio claro en todas.",
+    "intro": "Cada entregable tiene alcance, precio y plazo acordados antes de empezar. Lo apruebas por separado y decides si seguimos.",
     "items": [
-      { "name": "Discovery Sprint", "dur": "2 semanas · alcance fijo", "desc": "Segmentación, journeys, baseline de KPIs, backlog priorizado. Suficiente para saber exactamente qué sigue." },
-      { "name": "Web Performance Partnership", "dur": "Sprints de 6–12 semanas", "desc": "Trabajo embebido en conversión, generación de leads y crecimiento orgánico, con co-propiedad del resultado." },
-      { "name": "Growth Partnership", "dur": "Continuo · upside compartido", "desc": "Seguimos solo mientras el trabajo siga dando resultado — primero para ti." }
+      { "name": "Diagnóstico", "dur": "2 semanas · precio fijo", "desc": "Revisamos cómo llega, se atiende y se cierra un lead hoy. Te llevas un mapa del proceso, una línea base de indicadores y un plan priorizado, sigamos juntos o no." },
+      { "name": "Implementación", "dur": "Precio fijo por entregable", "desc": "Un sitio que genera y califica leads, un CRM y operación en Odoo, o ambos conectados. Queda funcionando, documentado y con tu equipo capacitado." },
+      { "name": "Evolución", "dur": "Plan mensual · alcance acordado", "desc": "Soporte, mejoras y medición después del lanzamiento, con un tope claro cada mes. Revisamos contigo qué vale la pena seguir haciendo." }
     ],
-    "subline": "Auditorías de stack, SEO por segmento y dashboards de KPIs están disponibles como add-ons enfocados dentro de cualquier sprint, no como pitches separados."
+    "subline": "SEO, analítica, automatización e integraciones con tus herramientas actuales se suman como entregables cuando hacen falta."
   },
   "proof": {
     "eyebrow": "Con quién trabajamos",
-    "title": "Empresas que ya superaron el sitio tipo folleto.",
-    "body": "Actualmente tenemos un partnership embebido con Amerikiosks, un negocio de kioscos retail, reconstruyendo su presencia web para soportar una necesidad de ventas y posicionamiento más compleja de la que su sitio anterior podía sostener. Ese es el tipo de empresa para el que está pensado este modelo: complejidad operativa real, un equipo de ventas que necesita que el sitio haga más trabajo de calificación, y cero paciencia para el teatro de agencia."
+    "title": "Empresas con producto físico y una operación real detrás.",
+    "body": "Trabajamos con Amerikiosks, una empresa de kioscos retail, en un sitio que tiene que hablarles a la vez a marcas y a operadores de espacios. Ahí es donde mejor rinde este modelo: ventas consultivas, públicos distintos y un equipo que no puede perder el día calificando leads a mano."
   },
   "operatingModel": {
     "eyebrow": "Modelo operativo",
-    "title": "Senior por diseño. Embebido por defecto.",
-    "body": "Cada engagement es liderado directamente por las personas que hacen el trabajo. Sin capas de account managers, sin handoffs innecesarios, y sin separación entre las decisiones estratégicas y la ejecución.",
-    "supportLine": "Un equipo senior en estrategia, diseño y entrega técnica — trabajando de cerca contigo en cada sprint, con propiedad clara, progreso visible y responsabilidad compartida por el resultado."
+    "title": "Hablas con quienes hacen el trabajo.",
+    "body": "Somos un equipo senior de tecnología, diseño y operaciones. Quienes definen el plan contigo son los mismos que lideran su construcción, sin capas de ejecutivos de cuenta en el medio.",
+    "supportLine": "Trabajamos en etapas cortas, con responsables claros y avances que puedes revisar en cualquier momento."
   },
   "transparency": {
     "title": "Cero cajas negras.",
-    "body": "Ves el backlog, los hitos y el dashboard desde el día uno. Si un sprint no está funcionando, te lo decimos antes de que tengas que preguntar — incluso cuando seguir nos convendría más a nosotros."
+    "body": "Ves el plan, los avances y los pendientes desde el primer día. El sistema corre en tus cuentas y queda documentado, para que puedas seguir sin nosotros. Y si algo no está funcionando, te lo decimos antes de que tengas que preguntar."
   },
   "faq": {
     "eyebrow": "Preguntas frecuentes",
     "items": [
-      { "q": "¿Necesito una agencia o un partner como ustedes?", "a": "Depende de qué tan bien definido esté el problema. Si ya sabes exactamente qué construir, una agencia con más manos puede ser más rápida. Si no estás seguro de dónde está la fuga — conversión, tráfico, retención — un Discovery Sprint de 2 semanas te lo muestra, sin compromiso posterior." },
-      { "q": "¿En qué se diferencia esto de un retainer de agencia?", "a": "Cobramos por resultado, no por horas. Cada engagement tiene alcance definido, métrica de éxito medible y artefactos con valor independiente. Puedes detener después de cualquier sprint con todo documentado y aprobado." },
-      { "q": "¿Qué significa 'upside compartido' en la práctica?", "a": "En Growth Partnerships, parte de nuestra compensación está atada a la métrica comprometida. Crecemos cuando creces. Tenemos la misma piel en el juego que tu equipo interno." },
-      { "q": "¿Necesitamos usar herramientas específicas?", "a": "No. Mapeamos tu stack actual y lo mejoramos. Si hay que migrar construimos un roadmap, pero introducir complejidad nueva es el último recurso, no el primero." },
-      { "q": "¿Qué tan rápido podemos empezar?", "a": "Un Discovery Sprint arranca dentro de 2 semanas desde la firma. Un sprint de Web Performance en 1 semana, según alcance." },
-      { "q": "¿Y si no necesitamos un sprint?", "a": "Te lo decimos. La honestidad es un principio operativo, no un valor en un slide. Una llamada de 30 minutos basta para saber si encajamos." }
+      { "q": "¿Necesito una agencia o un partner como ustedes?", "a": "Depende de qué tan definido esté el problema. Si ya sabes exactamente qué construir, una agencia con más manos puede ser más rápida. Si no tienes claro dónde se pierden los leads, un Diagnóstico de 2 semanas te lo muestra, sin compromiso de seguir." },
+      { "q": "¿Cómo cobran?", "a": "Precio fijo por entregable, acordado antes de empezar. No cobramos por hora. El soporte posterior va en un plan mensual con alcance definido, y si algo cambia en el camino te cotizamos el cambio antes de hacerlo." },
+      { "q": "¿Pueden atar parte del pago a resultados?", "a": "En algunos casos, sí. Funciona como complemento de un precio base, cuando hay una línea base confiable y una métrica que podamos medir juntos. No reemplaza el precio del trabajo." },
+      { "q": "¿Tenemos que cambiar nuestras herramientas?", "a": "No necesariamente. Partimos por lo que ya usas y lo conectamos. Si conviene migrar, te mostramos el plan y el costo primero. Para CRM y operación solemos trabajar con Odoo Community, que no cobra licencia por usuario." },
+      { "q": "¿Qué tan rápido podemos empezar?", "a": "Un Diagnóstico parte dentro de las 2 semanas siguientes a la firma. La fecha de una implementación la fijamos con el plan en la mano, para comprometer plazos que podamos cumplir." },
+      { "q": "¿Y si no los necesitamos?", "a": "Te lo decimos. Una llamada de 30 minutos basta para saber si podemos ayudarte o si te conviene otro camino." }
     ]
   },
   "finalCta": {
     "eyebrow": "Honestidad como principio operativo",
     "title": "Si <strong>no nos necesitas</strong>, te lo decimos.",
-    "sub": "Una revisión de crecimiento web de 30 minutos — qué está funcionando, qué te está costando leads, y si un sprint vale la pena. Sin pitch deck.",
-    "button": "Reservar la llamada →"
+    "sub": "Una llamada de 30 minutos para ver en qué tramo se te están perdiendo ventas y si podemos ayudarte. Sin presentación comercial.",
+    "button": "Agendar la llamada →"
   },
   "footer": {
     "note": "Be Partner Labs · Con base en Santiago, Chile · Alcance global",
